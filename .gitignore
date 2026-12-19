@@ -1,0 +1,7 @@
+.DS_Store
+.local/
+# Local design alternatives and preview alias
+/card.html
+/poster.html
+/desktop.html
+/assets/studio.svg

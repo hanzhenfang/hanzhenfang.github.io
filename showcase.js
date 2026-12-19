@@ -1,0 +1,259 @@
+'use strict';
+const showcase = (() => {
+  const root = 'assets/tour/';
+  const catalog = {
+    todo: {
+      version: '1.3.1', size: '2.57', key: '⌃ ⌥ T',
+      subtitle: tr('A quiet to-do list at the edge of your screen, so you can focus on the task at hand.','一张留在桌面边缘的“无声”Todo List，让你聚焦于你的事情。'),
+      tip: tr('What makes Just Todo different?','你可能好奇，Just Todo 和别的待办工具有什么不同？'),
+      intro: tr('Start with two lists, Today and Tomorrow. Jot down what matters, then tuck the list against the edge of your screen. No ads or project setup.','没有广告，也不用先建项目。打开清单，想想今天要做什么，哪些事明天再做。写完就把它推到屏幕边缘。'),
+      previews: [
+        ['film',tr('A day in two poems','从两首宋词开始'),tr('Switch between Today and Tomorrow, tuck the list away, and set a quiet reminder.','在今天和明天之间切换，把清单收进屏幕边缘，再设定提醒。')],
+        ['today',tr('Today · Liu Guo','今天 · 刘过'),tr('The first time you open Just Todo, Today contains a poem by Liu Guo about returning to a familiar riverbank twenty years later.','《唐多令·芦叶满汀洲》是首次打开 Just Todo 时「今天」里的默认内容。')],
+        ['top',tr('At the top of your screen','顶部胶囊'),tr('The top edge shows your highest-priority task and how many more remain. Hover for a peek or click to keep the list open.','收起后，最重要的一件事和剩余数量留在顶部。悬停预览，单击保持展开。')],
+        ['rail',tr('A quiet pulse on the right','右侧胶囊与呼吸灯'),tr('See today’s count by priority. With reminders on, the edge pulses in the color of your highest priority until you open the list.','右侧显示今天的总数和优先级分布。启用提醒后，边缘按最高优先级亮起，展开即停。')],
+        ['tomorrow',tr('Tomorrow · Ouyang Xiu','明天 · 欧阳修'),tr('Tomorrow opens with Waves Sifting Sand, a poem about spring, friendship, and the next time we might meet.','切换到明天，读到的是《浪淘沙》。两首词都来自应用首次启动时的默认清单。')],
+        ['find',tr('Search by a single word','只记得「桂花」两个字'),tr('Search for osmanthus to find the closing line of Liu Guo’s poem. Each result shows which list it belongs to.','搜一下，就能找到「欲买桂花同载酒，终不似，少年游。」结果还会标出它在哪一天。')],
+        ['night',tr('Dark mode','深色模式'),tr('Switch to a darker list for late evenings at your desk.','晚上写东西时，清单也可以换成深色。')],
+        ['settings-reminder',tr('Reminders and quiet hours','呼吸灯与免打扰'),tr('This example uses a gentle pulse every 30 minutes. Reminders pause from 7 PM until 9 AM the next morning.','开启提醒后，选择「仅呼吸灯」。这里设为每 30 分钟提醒一次，晚上 7 点到次日早上 9 点暂停。')],
+        ['settings-expiry',tr('When does your day end?','一天从几点开始？'),tr('Working past midnight? Move the cutoff to 8 AM, 9 AM, or a time of your choice.','如果经常熬夜，可以把任务过期时间从次日零点改到早上 8 点、9 点，或自定时间。')],
+        ['settings-hotKey',tr('Choose a shortcut','自定义唤出快捷键'),tr('Press ⌃⌥T in any app to add a task. If you already use that shortcut, pick another here.','在任何应用里按 ⌃⌥T 就能新建任务。和其他快捷键冲突时，在这里换一组按键。')],
+        ['settings-data',tr('Take your lists with you','带走你的清单'),tr('Export tasks, subtasks, and archives to a JSON file. Import it on another Mac without replacing existing tasks.','把任务、归档和子任务导出为 JSON。在另一台 Mac 上导入时，已有任务会保留。')]
+      ],
+      groups: [
+        [tr('Lists','清单'),'today','tomorrow','find','night'],
+        [tr('Edges','胶囊'),'top','rail'],
+        [tr('Settings','个性设置'),'settings-reminder','settings-expiry','settings-hotKey','settings-data']
+      ],
+      highlights: [
+        ['key',tr('Capture a thought','想到就记，记完就走'),tr('Press ⌃⌥T to start a task. Press it again to get back to the app you were using.','按 ⌃⌥T 唤出输入框，写完再按一次，回到刚才的应用。')],
+        ['glow',tr('A reminder without a sound','提醒可以很安静'),tr('Choose the light-only reminder. The edge pulses red, green, or gray to reflect the highest remaining priority.','在设置里开启「仅呼吸灯」。清单收起时，红、绿、灰三色分别对应重要、普通、一般。')],
+        ['layers',tr('Break a task into steps','大事拆小，明天再接着做'),tr('Add subtasks, then drag several items to Tomorrow together when plans change.','用子任务拆分步骤。选中几条一起拖到「明天」，不用逐个改日期。')],
+        ['key',tr('Set your own cutoff','自己决定一天何时结束'),tr('If you work late, move the cutoff to the next morning. Today’s tasks stay put after midnight.','常常忙到凌晨？把过期时间调到次日早上，过了零点也能接着做。')],
+        ['layers',tr('Move to another Mac','换台 Mac，清单也能带走'),tr('A single JSON backup includes both your subtasks and your archive.','导出一份 JSON 备份，子任务和已归档的事项都会一起保存。')],
+        ['check',tr('Bring back a completed task','做完的事，自动让位'),tr('You have five seconds to undo a checkmark. After that, you can still restore the task from the archive.','勾选后有 5 秒可以撤销。清单自动归档后，仍能从「已归档」恢复。')]
+      ],
+      privacy:tr('Your tasks stay on your Mac. Export a JSON backup from Settings whenever you like.','待办保存在你的 Mac 上，可在设置中导出 JSON 备份。')
+    },
+    shot: {
+      version: '1.0.2', size: '1.79', key: '⌃ ⌥ S',
+      subtitle: tr('Capture, annotate, pin, and combine screenshots.','截图、标注、贴图和拼图，一次完成'),
+      tip: tr('What else can Just Shot do?','你可能好奇，Just Shot 除了截图，还能做什么？'),
+      intro: tr('A teammate asks why a request took so long. Capture the spike, pin it next to the log, then combine the two images to share what you found. Everything happens on your Mac.','同事问起一次请求为什么变慢了。截下图表，标出峰值，贴在旁边对照日志，最后把两张图拼好发出去。整个过程都在 Mac 上完成。'),
+      previews: [
+        ['film',tr('From spike to screenshot','从图表到排查报告'),tr('Mark the spike, compare three pinned images, then combine the chart and the request log.','标出请求峰值，把三张图贴在一起对照，再把图表和日志拼成一张图。')],
+        ['pins',tr('Pin three shots side by side','把三张图贴在屏幕顶部'),tr('Press A after each selection and drag each image to the top of the screen. The chart, log, and timing breakdown stay visible as you switch apps.','每次框选后按 A，把贴图拖到屏幕顶部。并排对照图表、日志和耗时明细，切换应用也能看到。')],
+        ['markup',tr('Mark up the whole image','拼好后，在整图上标注'),tr('Combine at least two shots and press T. Draw a box around the 372 ms request and add an arrow. Press Esc to return to the layout.','拼好两张或更多图片后按 T。用红框圈出 372 ms 的请求，再画箭头。按 Esc 回到排版。')],
+        ['select',tr('Select an area, then a tool','先选区域，再选工具'),tr('Press ⌃⌥S and drag to select an area. Keys 1 through 4 switch between rectangle, arrow, pixelation, and text.','按 ⌃⌥S 框选区域，按 1、2、3、4 切换矩形、箭头、马赛克和文字工具。')],
+        ['mark',tr('Point out the spike','让同事一眼看到峰值'),tr('Use a box, arrow, and note to mark the spike. Press Return to copy or ⌘S to save a PNG.','框选后用矩形、箭头和文字标出问题。按回车复制，或按 ⌘S 保存 PNG。')],
+        ['result',tr('Copy just the selection','复制干净的选区'),tr('Keep the selected area and your annotations. The toolbar and the rest of the desktop stay out of the picture.','留下框内的内容和标注，工具栏和桌面不会出现在结果里。')],
+        ['scroll',tr('Capture a long page','滚动截取整页'),tr('Select the scrollable area and press S before adding marks. Watch the height in the preview. Press C to copy or Return to annotate.','先框选滚动区域，在标注前按 S。预览显示当前高度。按 C 复制完整长图，按回车继续标注。')],
+        ['references',tr('Pins on the left, shots on the right','左边看贴图，右边看连截'),tr('Your existing pins appear on the left and new captures on the right. Neither set of thumbnails appears in the final shot.','再次截图时，之前的贴图排在左侧，连截的图片排在右侧。两边的缩略图都不会出现在截图里。')],
+        ['horizontal',tr('Compare side by side','横排对照两张图'),tr('After selecting an area, press ~ to take another shot. Press Return on the last one and choose the horizontal layout.','框选后按 ~ 继续截图，最后一次按回车进入拼图。选「横排」并列查看图表和日志。')],
+        ['compose',tr('Stack or arrange freely','竖排与自由编辑'),tr('Stack the chart above the log, or drag individual images. Hold ⌥ to bypass snapping. Press R to retake the selected shot.','点「竖排」把图表放在日志上方。拖动单张图片调整位置，按住 ⌥ 可暂时关闭吸附，按 R 可重截选中的图。')],
+        ['shortcut',tr('Set a capture shortcut','换一组截图快捷键'),tr('Open shortcut settings from the menu bar and click the current shortcut to record a new one. You can restore ⌃⌥S at any time.','从菜单栏打开快捷键设置，点右侧按键组合重新录入。也可以恢复为 ⌃⌥S。')],
+        ['type',tr('Text size and weight','调字号和粗细'),tr('Pick a preset or fine-tune the size with the plus and minus buttons. This example uses 20-point bold text.','选中文字工具，选择预设字号或用加减号微调。图中使用 20 磅粗体，方便突出结论。')],
+        ['mosaic',tr('Pixelation options','自选马赛克颗粒'),tr('Press 3 to pixelate a rectangle or brush over scattered details. Choose from three block sizes.','按 3 切换到马赛克。大块内容用框选，零散内容用涂抹，颗粒大小有三档。')]
+      ],
+      groups: [
+        [tr('Capture','截图'),'select','mark','result','scroll'],
+        [tr('Pin','贴图'),'pins','references'],
+        [tr('Combine','拼图'),'horizontal','compose','markup'],
+        [tr('Settings','个性设置'),'shortcut','type','mosaic']
+      ],
+      highlights: [
+        ['key',tr('Copy with Return','框选后直接按回车'),tr('Press ⌃⌥S, drag to select, and press Return. Paste into a conversation with ⌘V.','按 ⌃⌥S 截图，按回车复制选区。在聊天窗口按 ⌘V 就能发给同事。')],
+        ['pin',tr('Keep references in sight','把几张图贴在屏幕顶部'),tr('Press A to pin a shot, then drag it to the top edge. Keep up to five pins, scroll to zoom, or right-click to adjust opacity.','按 A 置顶，拖到屏幕上沿并排对照，最多保留五张。滚轮缩放，右键调透明度。')],
+        ['layers',tr('Combine up to five shots','连截几张，拼成一张'),tr('Press ~ for another shot and Return to arrange them. Five shots line up automatically. Stack them or move them freely. Press R to retake one.','按 ~ 连截，按回车进入拼图。满五张时自动横排，也能改为竖排或自由摆放。选中一张按 R 就能单独重截。')],
+        ['pen',tr('Draw across images','在整张拼图上画重点'),tr('With two or more shots, press T to annotate the entire canvas. Draw an arrow from a spike to a log entry. Press Esc to return to the layout.','排好两张以上的图，按 T 进入整图标注。箭头可以跨图指向同一条请求，按 Esc 返回排版。')],
+        ['glow',tr('Capture a scrolling page','长页面也能一次截完'),tr('Select an area, press S, and scroll. Press C to copy the long image or Return to annotate it.','框选后按 S，再滚动页面。按 C 复制长图，或按回车继续标注。')],
+        ['key',tr('Make the tools yours','按习惯调整工具'),tr('Change the capture shortcut from the menu bar. Adjust text size, weight, pixelation mode, and block size as you work.','从菜单栏更改截图快捷键。标注时能调整文字大小和粗细，也能选马赛克的画法和颗粒。')]
+      ],
+      privacy:tr('Allow Screen Recording in macOS before your first capture. Just Shot processes images and annotations locally.','首次截图需要授予 macOS 录屏权限。截图与标注均在本机处理。')
+    }
+  };
+  const symbols={
+    key:'M4 5H20Q22 5 22 7V17Q22 19 20 19H4Q2 19 2 17V7Q2 5 4 5Z M6 9h.2M10 9h.2M14 9h.2M18 9h.2M6 12h.2M10 12h.2M14 12h.2M18 12h.2M8 15h8',
+    glow:'M2 12H7L10 4L14 20L17 12H22',
+    layers:'M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17',
+    pen:'M4 16L17 3Q18 2 19 3L21 5Q22 6 21 7L8 20L3 21Z M15 5L19 9 M13 21H21',
+    check:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0 M7 12L11 16L17 9',
+    pin:'M8 3H16V6L14 8V12L18 16H6L10 12V8L8 6Z M12 16V22'
+  };
+  function glyph(n){
+    return '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+symbols[n]+'"/></svg>';
+  }
+  const store=document.createElement('dialog'),viewer=document.createElement('dialog');
+  store.id='appStore';
+  viewer.id='mediaViewer';
+  store.setAttribute('aria-labelledby','storeTitle');
+  viewer.setAttribute('aria-labelledby','mediaTitle');
+  document.body.append(store,viewer);
+  let current, slide, gallery, items;
+  function addTip(panel,id){
+    const tip=document.createElement('div');
+    tip.className='discover';
+    tip.innerHTML='<span>'+catalog[id].tip+'</span><button>'+tr('View details','查看详情')+' '+ic('arrow',14)+'</button>';
+    tip.querySelector('button').onclick=()=>openStore(id);
+    panel.querySelector('.actions').before(tip);
+  }
+  function img(name,alt=''){
+    return '<img src="'+root+name+'.png" alt="'+alt+'" draggable="false" loading="lazy" decoding="async">';
+  }
+  function artwork([type,alt],large=false){
+    if(type==='film'){
+      const film=root+current+tr('-en','');
+      const cover=film+'-cover.jpg';
+      if(large)return '<video controls autoplay playsinline preload="metadata" aria-label="'+apps[current].name+tr(' demo',' 功能演示')+'" poster="'+cover+'" src="'+film+'.mp4"></video>';
+      const todo=current==='todo';
+      return img(todo?'today':'compose')+'<span class="filmTitle">'+(todo?tr('Start with<br>a poem.','今天，<br>从一首词<br>开始。'):tr('Piece it<br>together.','把线索，<br>拼在一起。'))+'</span><span class="playTime"><svg viewBox="0 0 14 14" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M3 1L13 7 3 13Z"/></svg> 0:24</span><span class="filmInfo">4K · 60 fps</span>';
+    }
+    if(type==='top'||type==='rail'){
+      return '<div class="edgeShot '+type+'">'+img(type,alt)+(type==='rail'?img('rail-on'):'')+'</div><div class="edgeCopy">'+(type==='top'?tr('Seven more<br>at a glance.','还有 7 项，<br>抬眼就知道。'):tr('A gentle<br>glow.','安静地，<br>亮一下。'))+'</div>';
+    }
+    if(type==='pins')return img('dashboard',tr('Service dashboard','服务监控'))+'<span class="pinRow">'+img('pin',tr('Request spike','请求峰值'))+img('pin-log',tr('Request log','请求日志'))+img('pin-time',tr('Timing breakdown','耗时明细'))+'</span>';
+    if(type==='scroll')return img('dashboard',tr('Scrolling page','滚动页面'))+img('scroll',tr('Live scrolling preview','长截图实时预览'));
+    return img(type,alt);
+  }
+  function openStore(id){
+    if(viewer.open)viewer.close();
+    current=id;
+    const data=catalog[id],app=apps[id];
+    store.dataset.app=id;
+    store.innerHTML=`
+      <div class="storeBar">
+        <button data-close aria-label="${tr('Close app details','关闭应用详情')}">${ic('close',17)}</button>
+        <strong>${app.name}${tr(' · App details',' · 应用详情')}</strong>
+        ${languageButton()}
+        <button data-expand aria-label="${tr('Expand window','放大详情窗口')}" aria-pressed="false">${ic('full',16)}</button>
+      </div>
+      <div class="storeBody">
+        <div class="storeHeader">
+          ${appIcon(id)}
+          <div class="appTitle"><h2 id="storeTitle">${app.name}</h2><p>${data.subtitle}</p>
+          <a href="${org}" ${external}>Just Do ${ic('arrow',12)}</a></div>
+          <div class="getApp">${download(id,tr('Download DMG','下载 DMG'))}<span>${tr('Free for Mac','免费下载 · 适用于 Mac')}</span></div>
+        </div>
+        <dl class="appFacts">
+          <div><dt>${tr('Download','安装包')}</dt><dd>${tr('','仅 ')}${data.size} MB</dd></div>
+          <div><dt>${tr('Shortcut','默认快捷键')}</dt><dd>${data.key}</dd></div>
+          <div><dt>${tr('Requires','系统要求')}</dt><dd>macOS 14+</dd></div>
+          <div><dt>${tr('Version','版本')}</dt><dd>${data.version}</dd></div>
+        </dl>
+        <section class="appGallery">
+          <div class="sectionTitle"><h3>${tr('Previews','预览')}</h3>
+            <div class="filters" role="group" aria-label="${tr('Preview categories','预览分类')}">
+              ${[tr('All','全部'),...data.groups.map(group=>group[0])].map((name,i)=>`<button data-group="${i}" aria-pressed="${!i}">${name}</button>`).join('')}
+            </div><div>
+            <button data-move="-1" aria-label="${tr('Scroll previews left','向左浏览预览')}">${ic('left',16)}</button>
+            <button data-move="1" aria-label="${tr('Scroll previews right','向右浏览预览')}">${ic('right',16)}</button>
+          </div></div>
+          <div class="reel"></div>
+        </section>
+        <section class="appInfo"><h3>${tr(`Why ${app.name}?`,`为什么用 ${app.name}？`)}</h3><p>${data.intro}</p>
+          <div class="featureList">${data.highlights.map(([icon,title,body])=>`
+            <div><span>${glyph(icon)}</span><div><h4>${title}</h4><p>${body}</p></div></div>`).join('')}</div>
+        </section>
+        <section class="appInstall"><h3>${tr('Installation and privacy','安装与隐私')}</h3>
+          <p>${tr(`Open the DMG and drag ${app.name} to Applications. `,`打开 DMG，把 ${app.name} 拖入「应用程序」。`)}${data.privacy}</p>
+          <p>${installNote(id)}</p>
+          ${link(releases[id]+'/releases/latest',tr('Releases & checksums ','版本与校验值 ')+ic('arrow',14))}
+        </section>
+      </div>`;
+    gallery=store.querySelector('.reel');
+    gallery.onscroll=arrows;
+    renderGroup(0);
+    if(!store.open)store.showModal();
+    store.querySelector('.storeBody').scrollTop=0;
+    arrows();
+  }
+  function renderGroup(index){
+    const {previews,groups}=catalog[current];
+    items=index ? groups[index-1].slice(1).map(key=>previews.find(p=>p[0]===key)) : previews;
+    store.querySelectorAll('[data-group]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+    gallery.innerHTML=items.map(([key,title],i)=>`
+      <button data-slide="${i}" aria-label="${key==='film'?tr('Play video','播放视频'):tr('View screenshot','放大截图')} · ${title}">
+        <span class="artwork art-${key}">${artwork(items[i])}</span>
+        <span class="previewLabel">${title} ${ic(key==='film'?'right':'full',14)}</span>
+      </button>`).join('');
+    gallery.scrollLeft=0;
+    arrows();
+  }
+  function arrows(){
+    if(!store.open)return;
+    const [prev,next]=store.querySelectorAll('[data-move]');
+    prev.disabled=gallery.scrollLeft<2;
+    next.disabled=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2;
+  }
+  const observe=new ResizeObserver(arrows);
+  observe.observe(store);
+  store.onclick=e=>{
+    const button=e.target.closest('button');
+    if(e.target===store||button?.hasAttribute('data-close')){store.close();return}
+    if(!button)return;
+    const {slide:idx,move,expand,group}=button.dataset;
+    if(group!==undefined)renderGroup(Number(group));
+    if(idx!==undefined)showSlide(Number(idx));
+    if(move)gallery.scrollBy({left:Number(move)*(gallery.children[1].offsetLeft-gallery.children[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    if(expand!==undefined){
+      const on=store.classList.toggle('maximized');
+      button.setAttribute('aria-pressed',String(on));
+      button.setAttribute('aria-label',on?tr('Restore window','还原详情窗口'):tr('Expand window','放大详情窗口'));
+    }
+  };
+  store.onclose=()=>{
+    store.classList.remove('maximized');
+    store.replaceChildren();
+    if(location.hash==='#'+current)history.replaceState(null,'',location.pathname+location.search);
+  };
+  function stopVideo(){
+    const video=viewer.querySelector('video');
+    if(video){video.pause();video.removeAttribute('src');video.load()}
+  }
+  function showSlide(index){
+    slide=(index+items.length)%items.length;
+    const [type,title,caption]=items[slide];
+    stopVideo();
+    if(!viewer.open){
+      viewer.innerHTML=`<div class="mediaBar"><button data-close aria-label="${tr('Back to app details','返回应用详情')}">${ic('close')}</button><strong id="mediaTitle"></strong><small></small></div>
+        <div class="mediaStage"></div>
+        <div class="mediaCaption"><button data-step="-1" aria-label="${tr('Previous preview','上一个预览')}">${ic('left')}</button>
+        <p aria-live="polite"></p><button data-step="1" aria-label="${tr('Next preview','下一个预览')}">${ic('right')}</button></div>`;
+    }
+    viewer.querySelector('strong').textContent=title;
+    viewer.querySelector('small').textContent=(slide+1)+' / '+items.length;
+    viewer.querySelector('p').textContent=caption;
+    const stage=viewer.querySelector('.mediaStage');
+    const tag=type==='film'?'div':'button';
+    stage.innerHTML=`<${tag} class="artwork art-${type}">${artwork(items[slide],true)}</${tag}>`;
+    if(type!=='film'){
+      const zoom=stage.firstElementChild;
+      zoom.title=tr('Click to zoom. Click again to reset.','点击放大，再次点击还原');
+      zoom.setAttribute('aria-label',tr('Zoom in for details','放大查看细节'));
+      zoom.setAttribute('aria-pressed','false');
+      zoom.onclick=e=>{
+        const bounds=zoom.getBoundingClientRect();
+        const x=e.detail?(e.clientX-bounds.left)/bounds.width:0.5;
+        const y=e.detail?(e.clientY-bounds.top)/bounds.height:0.5;
+        const on=zoom.classList.toggle('zoomed');
+        zoom.setAttribute('aria-pressed',String(on));
+        stage.scrollTo(x*zoom.offsetWidth-stage.clientWidth/2,y*zoom.offsetHeight-stage.clientHeight/2);
+      };
+    }
+    stage.scrollTo(0,0);
+    if(!viewer.open)viewer.showModal();
+  }
+  viewer.onclick=e=>{
+    const b=e.target.closest('button');
+    if(e.target===viewer||b?.hasAttribute('data-close'))viewer.close();
+    if(b?.dataset.step)showSlide(slide+Number(b.dataset.step));
+  };
+  viewer.onkeydown=e=>{
+    if(e.target.closest('video'))return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();showSlide(slide+(e.key==='ArrowLeft'?-1:1));
+    }
+  };
+  viewer.onclose=()=>{stopVideo();viewer.replaceChildren()};
+  return {addTip,openStore};
+})();

@@ -1,0 +1,195 @@
+.discover{display:flex;align-items:center;gap:8px;margin:12px -5px 0;padding:9px 10px 9px 12px;border-radius:14px;background:#edf3ff}
+.discover span{flex:1;font-size:12.5px;line-height:1.55;color:#42516d;text-wrap:pretty}
+.discover button,.getApp a{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:20px;font-size:14px;font-weight:600;background:#fff;color:#1158cd;padding:7px 11px;white-space:nowrap}
+.discover button:hover{background:#d6e5ff}
+#window .daySwitch{display:flex;gap:4px;align-items:center}
+.daySwitch button{padding:3px 9px;border-radius:8px;font-size:14px;color:#686e7d;font-weight:600}
+.daySwitch [aria-pressed=true]{color:white;background:#087cfb}
+#window .tasks label span{font-size:13px}
+#window .tasks label{gap:7px}
+#window .tasks label:first-child span{font-weight:620}
+#window .product .tododemo{padding-inline:14px}
+#window .products .product small{font-size:11.5px;line-height:1.55}
+@media(min-width:651px) and (max-height:870px){
+ #window .products .product{padding:12px 21px}
+ #window .products .product header .appicon{width:48px}
+ #window .products .product .actions{margin:11px 0 8px}
+ #window .products .product .download{padding:9px 16px}
+ #window .products .product .sample{padding:10px;margin:12px 0}
+ .discover{margin-top:9px;padding-block:7px}
+}
+@media(min-width:651px) and (max-height:810px){
+ #window .products .product .sample{padding:7px;margin:9px 0}
+ #window .products .product .tododemo{padding-block:9px 7px}
+ #window .products .product .tasks{max-height:93px}
+ #window .products .product .tasks label{height:31px}
+ #window .products .product .landscape{height:135px}
+ #window .products .product .shotdemo{width:min(100%,245px)}
+}
+@media(max-width:650px){.discover{padding:11px 13px;gap:6px}.discover span{font-size:12px}.discover button{padding:8px 11px;font-size:13px}}
+@media(max-height:400px){.discover{padding-block:5px}.discover span{font-size:11px}}
+/* App details and gallery use separate native dialogs, each with its own focus and Escape handling. */
+#appStore,#mediaViewer{width:min(988px,96vw);height:min(870px,94dvh);max-height:100dvh;border-radius:21px;background:#fff;color:#161922;box-shadow:0 28px 98px #0e142954,0 0 0 1px #0001;overflow:hidden}
+#appStore[open],#mediaViewer[open]{display:flex;flex-direction:column}
+#appStore::backdrop{background:#131c3352;backdrop-filter:blur(10px)}
+#appStore.maximized{width:100%;height:100dvh;border-radius:0}
+.storeBar,.mediaBar,.mediaCaption,.sectionTitle,.sectionTitle>div,.storeHeader{display:flex;align-items:center;justify-content:space-between}
+.storeBar,.mediaBar{flex:none;gap:14px;padding:10px 16px;border-bottom:1px solid #1c233714;background:#fafafc;color:#555969;font-size:13px}
+.storeBar strong,.mediaBar strong{font-weight:600}
+.storeBar button,.sectionTitle button,.mediaBar button,.mediaCaption button{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:50%;color:#323b4d;background:#eaecf1}
+.storeBar button:hover,.sectionTitle button:hover,.mediaBar button:hover,.mediaCaption button:hover{background:#dce7fe;color:#105bc2}
+.storeBody{width:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px max(34px,calc((100% - 1020px)/2)) 36px}
+.storeHeader{gap:18px}
+.storeHeader .appicon{width:108px;margin:-4px 0 -4px -10px;filter:drop-shadow(0 3px 3px #16224112)}
+.appTitle{flex:1}
+.appTitle h2{font-size:32px;line-height:1.12;letter-spacing:-1.45px}
+.appTitle p{text-wrap:balance;margin:4px 0 5px;color:#636879;font-size:15px}
+.appTitle a,.appInstall a{display:inline-flex;align-items:center;gap:3px;font-size:14px;color:#0762d6;font-weight:550}
+.appTitle a:hover,.appInstall a:hover{text-decoration:underline}
+.getApp{display:grid;justify-items:center;gap:6px}
+.getApp a{background:#0674ef;color:#fff;padding:10px 21px;gap:7px}
+.getApp span{font-size:11px;color:#717687}
+.appFacts{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 0;padding:13px 0;text-align:center;border-block:1px solid #e8e9ee}
+.appFacts>div+div{border-left:1px solid #e8e9ee}
+.appFacts dt{font-size:12px;color:#6b7282}
+.appFacts dd{margin:2px 0 0;font-weight:630;letter-spacing:-.3px;font-size:17px;color:#323746}
+.storeBody h3{font-size:21px;letter-spacing:-.6px;line-height:1.35}
+.sectionTitle{margin:19px 0 14px;gap:12px;flex-wrap:wrap}
+.sectionTitle>div{gap:8px}
+.sectionTitle button{width:27px;height:27px;color:#0762d6;background:#edf4ff}
+.sectionTitle .filters{gap:2px;margin-right:auto;background:#f2f3f7;border-radius:10px;padding:3px}
+.filters button{border-radius:8px;width:auto;padding:0 12px;font-size:13px;color:#565e71;background:transparent}
+.filters button[aria-pressed=true]{background:#fff;color:#165fce;box-shadow:0 1px 4px #0f172a24;font-weight:600}
+.sectionTitle button:disabled{opacity:.42;pointer-events:none}
+.reel{display:flex;gap:15px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel button{flex:0 0 calc((100% - 30px)/3);min-width:0;text-align:left;scroll-snap-align:start;touch-action:manipulation;border-radius:14px}
+.reel button:focus-visible{outline-offset:-3px}
+.artwork{display:block;position:relative;overflow:hidden;isolation:isolate;border-radius:15px;aspect-ratio:1.6;background:linear-gradient(140deg,#e1f4fe,#c6d6ff)}
+.artwork img{user-select:none;position:absolute;object-fit:contain}
+.artwork>img:only-child{width:94%;height:91%;inset:0;margin:auto}
+.art-tomorrow{background:linear-gradient(135deg,#fff1ce,#ffc4a0)}
+.art-find,.art-pins{background:linear-gradient(130deg,#d2f6ec,#ade2ef)}
+.art-night{background:linear-gradient(130deg,#3b4e83,#17182c)}
+.art-top,.art-rail{background:url(assets/lake.svg) center/cover;container-type:inline-size}
+.edgeShot{display:block;position:absolute}
+.edgeShot img{position:static;width:100%}
+.edgeShot.top{width:75%;left:12.5%;top:0}
+.edgeShot.rail{width:13%;top:50%;right:0;transform:translateY(-50%)}
+.edgeShot.rail img+img{position:absolute;inset:0;filter:none;animation:light 2.2s ease-in-out infinite alternate}
+.edgeShot.top:after{content:"";position:absolute;inset:0;border:clamp(2px,.58cqw,5px) solid #ff414b;border-top:0;border-radius:0 0 3.2cqw 3.2cqw;animation:light 2.2s ease-in-out infinite alternate}
+@keyframes light{from{opacity:.19}to{opacity:1}}
+.edgeCopy{position:absolute;left:8%;bottom:14%;font-size:7.7cqw;line-height:1.22;color:white;font-weight:710;letter-spacing:-.28cqw;text-shadow:0 .4cqw 2cqw #101b6566}
+.art-pins>img{width:78%;left:11%;bottom:-6%;border-radius:3%}
+.pinRow{display:flex;position:absolute;align-items:flex-start;top:3%;left:2%;width:96%;gap:1%}
+.pinRow img{position:static;width:32.66%;filter:drop-shadow(0 3px 4px #17233940)}
+.art-scroll img:first-child{width:100%;inset:0}
+.art-scroll img+img{width:76%;left:12%;bottom:12%}
+.artwork:is(.art-mark,.art-select,.art-type,.art-mosaic,.art-references)>img{width:100%;height:100%}
+.artwork:is(.art-compose,.art-horizontal,.art-markup){background:linear-gradient(130deg,#d2f6ec,#ade2ef)}
+.artwork:is(.art-settings-reminder,.art-settings-hotKey,.art-settings-expiry,.art-settings-data,.art-shortcut)>img{width:83%;height:auto;border-radius:4% / 6%;box-shadow:0 6px 16px #2c436721}
+.reel .art-film{container-type:inline-size;background:linear-gradient(125deg,#f0f6ff,#b6cffe)}
+.reel .art-film>img{width:53%;top:7%;right:3%}
+[data-app=shot] .art-film{background:linear-gradient(125deg,#e1faff,#a7e1d3)}
+[data-app=shot] .reel .art-film>img{width:55%;top:18%;right:3%;filter:drop-shadow(0 4px 8px #1839602e)}
+.filmTitle,.filmInfo{position:absolute;left:6%;color:#14223c}
+.filmTitle{top:26%;font-size:7.1cqw;font-weight:720;line-height:1.15;letter-spacing:-.3cqw}
+.filmInfo{top:9%;font-size:4cqw;font-weight:650;letter-spacing:.1cqw;color:#405477}
+.playTime{position:absolute;bottom:8%;left:6%;padding:1cqw 3cqw;display:flex;align-items:center;gap:4px;background:#11192fd9;color:white;font-size:4.2cqw;font-weight:630;border-radius:20px}
+.previewLabel{display:flex;align-items:center;justify-content:space-between;color:#363f53;padding:10px 4px 3px;font-size:14px;font-weight:560}
+.previewLabel svg{color:#7d8699}
+.reel button:hover .previewLabel,.reel button:hover svg{color:#066ee6}
+.reel button:hover .playTime svg{color:white}
+.reel button:hover .playTime{background:#1579ea}
+.appInfo,.appInstall{border-top:1px solid #e6e8ed;padding-top:21px;margin-top:22px}
+.appInfo>p,.appInstall p{font-size:15px;line-height:1.77;margin:9px 0 0;color:#3e4452}
+.featureList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px;margin:22px 0}
+.featureList>div{display:flex;align-items:flex-start;gap:13px}
+.featureList span{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:12px;color:#0b69e3;background:#e9f2ff}
+.featureList h4{margin:0 0 4px;font-size:16px}
+.featureList p,.appInstall p{font-size:14px;line-height:1.65;color:#5a6172}
+.appInstall a{margin-top:10px}
+#mediaViewer{max-height:96dvh}
+#mediaViewer::backdrop{background:#161b2ad6;backdrop-filter:blur(12px)}
+.mediaBar small{min-width:42px;text-align:right;white-space:nowrap;font-size:12px}
+.mediaStage{min-height:0;background:#f7f8fb;overflow:auto;overscroll-behavior:contain;aspect-ratio:1.6;width:100%}
+.mediaStage:has(video){aspect-ratio:16/9}
+.mediaStage .artwork{width:100%;border-radius:0;text-align:left;aspect-ratio:inherit}
+.mediaStage button.artwork{cursor:zoom-in;scale:none;outline-offset:-3px}
+.mediaStage button.zoomed{width:200%;cursor:zoom-out}
+.mediaStage video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.mediaCaption{flex:none;gap:18px;padding:14px 18px;font-size:14px;color:#434c61}
+.mediaCaption p{text-align:center}
+@media(max-width:800px){
+ .storeBody{padding:17px 22px 26px}.reel button{flex-basis:45%}.featureList{gap:18px}
+ .appTitle h2{font-size:26px}.appTitle p{font-size:14px}.storeHeader{gap:12px}.storeHeader .appicon{width:86px}
+}
+@media(max-width:620px){
+ #appStore{height:96dvh;width:96vw;border-radius:16px}
+ .storeBody{padding:15px}.storeBar{padding:8px 11px}.storeBar [data-expand]{visibility:hidden}
+ .storeHeader{display:grid;grid-template-columns:68px 1fr;gap:8px}
+ .storeHeader .appicon{width:76px;margin:0 0 0 -7px;max-width:none}
+ .appTitle h2{font-size:23px}.appTitle p{text-wrap:balance;margin:3px 0;font-size:12px}.appTitle a{font-size:12px}
+ .getApp{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:4px}
+ .getApp a{font-size:13px;padding:8px 15px}
+ .appFacts{padding:10px 0;margin-top:15px}.appFacts dt{font-size:10px}.appFacts dd{font-size:clamp(11px,3vw,14px);white-space:nowrap}
+ .sectionTitle{margin:14px 0 11px}.storeBody h3{font-size:18px}
+ .reel button{flex-basis:87%}.reel{gap:10px}
+ .featureList{grid-template-columns:1fr}.featureList h4{font-size:15px}
+ .appInfo>p{font-size:14px}.appInfo,.appInstall{margin-top:16px;padding-top:16px}
+ .mediaBar{font-size:12px;gap:6px;padding:9px 10px}.mediaCaption{font-size:13px;gap:9px;padding:12px 10px}
+ .sectionTitle{gap:9px}
+ .sectionTitle .filters{order:3;width:100%}
+ .filters button{padding:0 3px;flex:1 0 auto;font-size:12px}
+ .mediaStage:has(.art-today,.art-tomorrow,.art-night){aspect-ratio:1}
+ .mediaStage button.zoomed{width:275%}
+}
+@media(max-height:495px) and (orientation:landscape){
+ .mediaBar,.mediaCaption{padding:5px 9px;font-size:12px}
+}
+/* Fit the viewer to each image, including a phone in portrait orientation. */
+#mediaViewer{height:fit-content;width:min(1120px,96vw,calc((96dvh - 138px)*1.6))}
+.mediaCaption{max-height:23dvh;overflow-y:auto}
+@media(max-height:495px) and (orientation:landscape){
+ #mediaViewer{width:min(96vw,calc((96dvh - 98px)*1.6))}
+}
+@media(max-width:620px) and (orientation:portrait){
+ #mediaViewer{width:96vw}
+ .mediaStage{max-height:calc(96dvh - 150px)}
+}
+@media(max-width:650px){.discover span{min-height:3.1em;display:flex;align-items:center}}
+@media(min-width:651px) and (max-width:770px){.discover span{font-size:12px}}
+body:has(#window[data-open="shot"]:not([hidden]),#window[data-open="todo"]:not([hidden])) .dock [data-label]::before{display:none}
+
+.storeBar strong{flex:1}
+.storeBar button.language{width:auto;padding:0 10px;border-radius:8px;font-size:12px}
+html:lang(en) .previewLabel{gap:7px;line-height:1.3}
+html:lang(en) .previewLabel svg{flex:none}
+html:lang(en) .filmTitle{font-size:6.6cqw}
+@media(max-width:620px){
+ .storeBar [data-expand]{display:none}
+ html:lang(en) .appFacts dt{font-size:clamp(9px,2.7vw,11px)}
+ html:lang(en) .filters button{font-size:clamp(10px,3vw,12px)}
+ html:lang(en) .appTitle p{text-wrap:pretty}
+}
+/* The English poem lines need more than one line in the compact demo. */
+html:lang(en) #window .products .tasks label{height:auto;min-height:36px;padding:7px 0;line-height:1.35}
+html:lang(en) #window .tasks label span{white-space:normal;overflow-wrap:anywhere}
+html:lang(en) #window .products .tasks{max-height:112px}
+@media(max-height:810px),(max-width:650px){
+ html:lang(en) #window .products .tasks label{min-height:30px;padding:5px 0}
+ html:lang(en) #window .products .tasks{max-height:108px}
+}
+@media(max-width:650px){
+ html:lang(en) #window .products .product{padding:12px 14px}
+ html:lang(en) #window .products .sample{padding:9px;margin:10px 0}
+ html:lang(en) #window .products .tododemo{padding-block:10px 7px}
+ html:lang(en) #window .products .landscape{height:142px}
+ html:lang(en) #window .products .product p{line-height:1.5}
+ html:lang(en) #window .products .actions{margin:11px 0 8px}
+ html:lang(en) .discover{margin-top:9px;padding:8px 10px}
+}
+@media(max-width:360px){
+ html:lang(en) .product .actions a svg{display:none}
+ html:lang(en) .product .actions{gap:9px}
+}

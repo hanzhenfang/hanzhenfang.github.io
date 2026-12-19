@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>FancyOS · Zhenfang Han</title>
+<link rel="icon" href="assets/justdo.svg"><link rel="stylesheet" href="common.css?v=lang2">
+<style>
+body{height:100vh;height:100dvh;overflow:hidden;background:#5e72cd;color:#171c2c;--ink:#1865ec;--blue:#1462df}
+.back,.tint{position:fixed;inset:0;pointer-events:none}
+.back{background:url(assets/lake.svg) center/cover}
+.tint{opacity:0;background:#111345;mix-blend-mode:multiply;transition:opacity .5s}
+.night .tint{opacity:.79}
+.night .back{filter:hue-rotate(14deg)}
+.bar,.group,.bar a,.bar button,.logo,.dock,.deskitem,.windowbar,.tabs,.tabs button,.row,.row button,.idgraph,.appfooter{display:flex;align-items:center}
+.bar{position:absolute;inset:0 0 auto;height:38px;justify-content:space-between;font-size:14px;letter-spacing:-.3px;background:#fffd;backdrop-filter:blur(16px);padding:0 20px;box-shadow:0 1px #232b4e21;z-index:5}
+.bar button,.bar a{gap:6px;padding:4px 11px;font-size:14px;border-radius:6px}
+.bar button:hover,.bar a:hover{background:#37426817}
+.bar .logo{font-weight:750;font-size:16px;letter-spacing:-.5px;padding-left:0;gap:8px}
+.logo strong{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;color:white;font-size:15px;font-weight:850;background:linear-gradient(145deg,#548aff,#6e3de9)}
+.bar time{margin-left:8px;font-variant-numeric:tabular-nums;font-weight:520}
+#area{position:absolute;inset:38px 0 96px;display:grid;place-items:center;pointer-events:none}
+.shortcuts{position:absolute;right:24px;top:74px;display:grid;gap:22px}
+.deskitem{flex-direction:column;justify-content:center;gap:3px;padding:4px;color:white;font-size:14px;font-weight:600;text-shadow:0 1px 5px #12112e99,0 1px 1px #12112e99;min-width:94px;border-radius:10px}
+.deskitem:hover{background:#fff3}
+.deskitem img{width:73px;height:73px;object-fit:contain;filter:drop-shadow(0 3px 4px #33283f38)}
+#window{width:min(670px,calc(100vw - 235px));max-height:calc(100dvh - 164px);min-height:0;border-radius:19px;border:1px solid #fff9;box-shadow:0 32px 85px #091c4b46,0 5px 14px #131c5624,0 0 0 1px #252f492b;position:relative;display:flex;flex-direction:column;pointer-events:auto;background:#ffffffec;backdrop-filter:blur(32px);overflow:hidden;animation:open .3s ease-out}
+#window[hidden]{display:none}
+#window.big{width:min(850px,93vw);max-height:calc(100dvh - 144px)}
+.windowbar{position:relative;cursor:grab;height:46px;flex-shrink:0;justify-content:center;background:#eaeef482;border-bottom:1px solid #0a2b5512;color:#393d4a;font-size:14px;font-weight:590;user-select:none;touch-action:none}
+.windowbar:active{cursor:grabbing}
+.dots{position:absolute;left:17px;display:flex;gap:8px}
+.dots button{border-radius:50%;background:#ff6157;width:13px;height:13px;box-shadow:inset 0 0 0 1px #02051214;display:grid;place-items:center;color:#181720}
+.dots button:nth-child(2){background:#ffc034}.dots button:last-child{background:#35c94e}
+.dots svg{display:block;opacity:0;transition:opacity .15s}
+.dots:hover svg,.dots button:focus-visible svg{opacity:.72}
+#content{overflow:auto;overscroll-behavior:contain}
+.idgraph{padding:32px 40px;gap:25px}
+.portrait{width:112px;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid white;box-shadow:0 5px 16px #2b34592a}
+.idgraph h1{font-size:clamp(35px,3.8vw,48px);line-height:1.04;letter-spacing:-2.3px;margin:0 0 10px}
+.idgraph p{font-size:16px;font-weight:480;color:#40495e}
+.idgraph .api7{display:inline-flex;align-items:center;gap:2px;color:#294f9d;font-weight:650}
+.api7:hover{text-decoration:underline;text-underline-offset:3px}
+.roles{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.roles a{font-size:13px;font-weight:590;padding:5px 11px;border-radius:18px;background:#ffebeb;color:#bd2733;display:flex;align-items:center;gap:5px}
+.roles a:nth-child(2){background:#eee9ff;color:#6332b7}
+.roles a:last-child{color:#21273a;background:#323d6510}
+.roles img{--size:18px;width:var(--size);height:var(--size);object-fit:contain;border-radius:22%;background:white}
+.roles a:first-child img{padding:calc(var(--size)/6)}
+.roles a:last-child img{background:black}
+.roles a:hover{filter:brightness(.93)}
+.rows{border:1px solid #1a326c17;background:#fffd;border-radius:14px;margin:0 28px}
+.row{padding:13px 20px 13px 12px;gap:10px}
+.row+.row{border-top:1px solid #242e4514}
+.row button{flex:1;gap:11px;text-align:left;line-height:1.35}
+.row button:hover strong{color:var(--blue)}
+.row button img{width:57px}
+.row button strong{font-size:18px;letter-spacing:-.6px}
+.row button span{font-size:13px;color:#555c71;display:block;margin-top:3px}
+.row .download{font-size:13px;padding:7px 13px;color:#1462df;background:#eaf1ff}
+.appfooter{justify-content:space-between;padding:18px 34px 22px}
+.appfooter .coffeeBtn{background:#fff1de;color:#8f4b0d;font-size:14px;padding:9px 14px}
+.appfooter .handle{color:#394460;font-size:14px}
+.dock{--tile:68px;--icon:54px;position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#fcfdffbe,#eeeafa91);border:1px solid #ffffff99;box-shadow:0 7px 33px #0f173544,0 1px 2px #2029576b;backdrop-filter:blur(24px) saturate(1.4);padding:6px 12px 9px;border-radius:26px;gap:4px;z-index:6}
+.dock button,.dock a{position:relative;transition:transform .22s;border-radius:18px}
+.pointer-input :is(button,.dock a):focus-visible{outline:none}
+.dock button:hover,.dock a:hover{transform:translateY(-8px) scale(1.11)}
+.dock .appicon{width:var(--tile);max-width:none;filter:drop-shadow(0 3px 4px #0001)}
+.dock [data-label]:before{content:attr(data-label);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);color:#1c2336;background:#fffffff5;padding:4px 10px;box-shadow:0 3px 12px #242b4222;font-size:12px;border-radius:7px;white-space:nowrap;opacity:0;pointer-events:none}
+.dock [data-label]:hover:before{opacity:1}
+.dock .active:after{content:"";width:5px;height:5px;border-radius:50%;position:absolute;left:calc(50% - 2.5px);bottom:-3px;background:#20232b}
+.dock .sep{height:44px;width:1px;background:#09204c3d;margin:0 7px}
+.appbox{width:var(--icon);height:var(--icon);border-radius:24%;margin:calc((var(--tile) - var(--icon))/2);background:linear-gradient(#fff7cd,#ffd889);box-shadow:0 2px 6px #0f14282b;display:grid;place-items:center}
+.appbox img{width:92%}
+.appbox:is(.person,.brand){background:white;overflow:hidden}
+.appbox:is(.person,.brand) img{width:100%}
+.appbox.brand.apisix img{width:66%}
+.appbox.source{background:#2b3039;color:white}
+.appbox.source svg{width:36px;height:36px}
+#window[data-open="todo"],#window[data-open="shot"]{width:min(478px,94vw)}
+#window[data-open].big{width:min(760px,94vw)}
+/* Share header, demo, copy, discovery, actions and details tracks across both apps. */
+.products{display:grid;grid-template-columns:minmax(0,1fr)}
+.products .product{grid-area:1/1/7/2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;width:100%;max-width:535px;justify-self:center}
+.products .product[inert]{visibility:hidden}
+.products .sample{grid-template-columns:minmax(0,1fr)}
+#window .product .sample{background:linear-gradient(140deg,#d9e8fc,#f2e9fb);padding:16px}
+#window .product .appicon{width:54px}
+#window .product{padding:20px 25px}
+#window .product p{font-size:14px}
+#window .product small{font-size:12px}
+@media(min-width:651px) and (max-height:780px){
+ #window .product{padding:14px 22px}
+ #window .product .sample{padding:10px;margin:12px 0}
+ #window .product .actions{margin:12px 0 8px}
+ #window .product .appicon{width:46px}
+ #window .product .download{padding:9px 16px}
+}
+@media(max-width:930px){
+ .shortcuts{display:none}#window{width:min(665px,94vw)}
+}
+@media(max-width:650px){
+ .bar{padding:0 12px;font-size:13px;height:36px}.bar .logo{font-size:15px}.group .optional{display:none}.bar button,.bar a{padding:3px 6px}
+ #area{inset:36px 0 80px}#window,#window.big{max-height:calc(100dvh - 144px);width:min(94vw,465px)}
+ .idgraph{flex-direction:column;text-align:center;padding:20px 10px 18px;gap:12px}.portrait{width:74px}.idgraph h1{font-size:33px;letter-spacing:-1.6px}.idgraph p{font-size:13px}.roles{justify-content:center;gap:5px}.roles a{font-size:12px;padding:4px 7px;gap:4px}.roles img{--size:16px}
+ .rows{margin:0 13px}.row{padding:9px 12px 9px 6px;gap:3px}.row button{gap:6px}.row button img{width:43px}.row button strong{font-size:16px}.row button span{font-size:11px;letter-spacing:-.3px}.row .download{font-size:0;padding:9px;gap:0}
+ .appfooter{padding:14px 18px 18px}.appfooter .handle{font-size:12px}.appfooter .coffeeBtn{padding:8px 10px;font-size:12px}.appfooter .handle svg:last-child{display:none}
+ .dock{--tile:min(60px,calc((100vw - 56px)/7));--icon:calc(var(--tile)*.8);padding:6px 8px 8px;gap:2px;bottom:max(12px,env(safe-area-inset-bottom));border-radius:20px}
+ .appbox.source svg{width:68%;height:68%}.dock .sep{margin:0 4px;height:36px}
+ .windowbar{height:38px;font-size:13px}.dots{gap:6px;left:13px}.dots button{width:12px;height:12px}
+ #window .product{padding:16px}#window .sample{margin:12px 0}
+}
+@media(min-width:651px) and (max-height:700px){
+ .idgraph{padding:18px 34px}.portrait{width:93px}.idgraph h1{font-size:38px}
+ .row{padding-block:10px}
+ #window .product{padding:10px 20px}
+ #window .product .sample{padding:6px;margin:9px 0}
+ #window .product .actions{margin:8px 0}
+ #window .product .tododemo{padding:10px 16px 8px}
+ #window .product .tasks{max-height:93px}
+ #window .product .tasks label{height:31px}
+ #window .product .landscape{height:135px}
+ #window .product .shotdemo{width:min(100%,245px)}
+}
+@media(max-width:650px) and (max-height:700px){
+ .idgraph{display:grid;grid-template-columns:58px 1fr;padding:14px 12px;gap:6px 12px;text-align:left}
+ .idgraph>div{display:contents}.portrait{width:58px;grid-row:1/3}
+ .idgraph h1{font-size:26px;margin:0}.idgraph p{font-size:12px}
+ .roles{grid-column:1/-1;margin-top:6px}
+}
+@media(max-width:360px){.roles a{font-size:11px;padding:4px 5px;gap:3px}.roles img{--size:14px}.idgraph p{font-size:11px}}
+.bar .language{font-size:13px;font-weight:600;white-space:nowrap}
+html:lang(en) .deskitem{white-space:nowrap}
+@media(max-width:740px){.bar .optional{display:none}}
+@media(max-width:400px){.bar time{display:none}.appfooter .coffeeBtn{padding-inline:7px}.appfooter{padding-inline:12px}}
+@media(max-width:350px){.bar [data-coffee] svg,.appfooter .coffeeBtn svg{display:none}.appfooter .handle{gap:4px}}
+</style><link rel="stylesheet" href="showcase.css?v=lang2"></head>
+<body>
+<div class="back"></div><div class="tint"></div>
+<nav class="bar"></nav><div class="shortcuts"></div>
+<main id="area"><section id="window"><div class="windowbar"><div class="dots"></div><span></span></div><div id="content"></div></section></main>
+<div class="dock"></div>
+<script src="i18n.js?v=lang2"></script>
+<script src="common.js?v=lang2"></script>
+<script src="showcase.js?v=lang2"></script>
+<script>
+document.title=tr('FancyOS · Zhenfang Han','FancyOS · 韩振方');
+const $=q=>document.querySelector(q),win=$('#window'),content=$('#content'),bar=$('.windowbar');
+$('.bar').innerHTML=`<div class="group"><button class="logo" data-win="about"><strong>F</strong> FancyOS</button><button class="optional" data-win="todo">Just Todo</button><button class="optional" data-win="shot">Just Shot</button><button data-coffee>${ic('coffee',16)} ${tr('Coffee','请喝咖啡')}</button></div><div class="group">${link(github,ic('git',16)+' GitHub','optional')}${languageButton()}<button id="mode" aria-label="${tr('Toggle night mode','切换夜景')}" aria-pressed="false">${ic('moon',17)}</button><time></time></div>`;
+$('.shortcuts').innerHTML=Object.entries(apps).map(([id,a])=>`<button data-win="${id}" class="deskitem">${appIcon(id)}${a.name}</button>`).join('')+`<button class="deskitem" data-coffee><img src="assets/cup.svg" alt="">${tr('Coffee','请喝咖啡')}</button>`;
+$('.dots').innerHTML=['close','min','zoom'].map((key,i)=>`<button data-act="${key}" aria-label="${[tr('Close window','关闭窗口'),tr('Minimize','最小化'),tr('Zoom window','缩放窗口')][i]}" title="${[tr('Close window','关闭窗口'),tr('Minimize','最小化'),tr('Zoom window','缩放窗口')][i]}">${i===1?'<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5H8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>':ic(i===0?'close':'full',10)}</button>`).join('');
+$('.dock').innerHTML=`<button data-win="about" data-label="${tr('About Fancy','关于 Fancy')}" aria-label="${tr('About Fancy','关于 Fancy')}"><span class="appbox person"><img src="assets/avatar.jpg" alt=""></span></button>
+<a data-label="API7" href="https://api7.ai/" ${external} aria-label="${tr('API7 website','API7 官网')}"><span class="appbox brand"><img src="assets/api7.jpg" alt=""></span></a>
+<a data-label="Apache APISIX" href="https://apisix.apache.org/" ${external} aria-label="${tr('Apache APISIX website','Apache APISIX 官网')}"><span class="appbox brand apisix"><img src="assets/apisix.svg" alt=""></span></a>
+<button data-win="todo" data-label="Just Todo" aria-label="Just Todo">${appIcon('todo')}</button><button data-win="shot" data-label="Just Shot" aria-label="Just Shot">${appIcon('shot')}</button>
+<button data-label="${tr('Coffee','请喝咖啡')}" data-coffee aria-label="${tr('Coffee','请喝咖啡')}"><span class="appbox"><img src="assets/cup.svg" alt=""></span></button>
+<i class="sep"></i><a data-label="GitHub" href="${github}" ${external} aria-label="GitHub"><span class="appbox source">${ic('git')}</span></a>`;
+const about=`<div class="idgraph"><img class="portrait" src="assets/avatar.jpg" alt="${tr('Fancy’s GitHub avatar','韩振方的 GitHub 头像')}"><div><h1>Hi, I’m Fancy.</h1><p>${tr('Zhenfang Han · ','韩振方 · ')}${link('https://api7.ai/','API7'+ic('arrow',12),'api7')} ${tr('Service Support Team','服务支持团队成员')}</p><div class="roles">${link('https://apisix.apache.org/','<img src="assets/apisix.svg" alt="">Apache APISIX')}${link('https://docs.api7.ai/ai-gateway','<img src="assets/api7.jpg" alt=""> AISIX')}${link(org,'<img src="assets/justdo.svg" alt="">Just Do')}</div></div></div>
+<div class="rows">${Object.entries(apps).map(([id,a])=>`<div class="row"><button data-win="${id}">${appIcon(id)}<div><strong>${a.name}</strong><span>${a.desc}</span></div></button>${download(id,tr('Download','下载'))}</div>`).join('')}</div>
+<div class="appfooter">${handle}${coffee()}</div>`;
+const home=document.createElement('div'),products=document.createElement('div');
+home.innerHTML=about;
+products.className='products';
+const panels=Object.keys(apps).map(id=>{
+ const template=document.createElement('template');
+ template.innerHTML=product(id);
+ const panel=template.content.firstElementChild;
+ showcase.addTip(panel,id);
+ products.append(panel);
+ return {id,panel}
+});
+// English readings of the two poems in the app’s starter lists.
+const firstRun = tr([
+  [
+    "Reeds on the Islet",
+    "Liu Guo",
+    "Reeds on the islet, cold sand in the shallows.",
+    "Twenty years on, I climb the southern tower again.",
+    "My boat barely moored, mid-autumn is near.",
+    "At Yellow Crane Tower, where are my old friends?",
+    "The same hills and rivers, a new sorrow.",
+    "With wine and osmanthus, still we cannot sail as we did in our youth."
+  ],
+  [
+    "Waves Sifting Sand",
+    "Ouyang Xiu",
+    "A toast to the east wind. Stay a little longer.",
+    "Willows line the road east of Luoyang.",
+    "We walked hand in hand among the flowers.",
+    "So brief our meetings, so long our regrets.",
+    "This year’s blossoms outshine last year’s red.",
+    "Next year, finer still. Who will share them with me?"
+  ]
+],[
+  [
+    "《唐多令·芦叶满汀洲》",
+    "刘过",
+    "芦叶满汀洲，寒沙带浅流。",
+    "二十年重过南楼。",
+    "柳下系船犹未稳，能几日，又中秋。",
+    "黄鹤断矶头，故人今在否？",
+    "旧江山浑是新愁。",
+    "欲买桂花同载酒，终不似，少年游。"
+  ],
+  [
+    "《浪淘沙》",
+    "欧阳修",
+    "把酒祝东风，且共从容。",
+    "垂杨紫陌洛城东。",
+    "总是当时携手处，游遍芳丛。",
+    "聚散苦匆匆，此恨无穷。",
+    "今年花胜去年红。",
+    "可惜明年花更好，知与谁同？"
+  ]
+]);
+initDemos(products,firstRun);
+let active='about',drag=null,dx=0,dy=0;
+function reset(){dx=dy=0;drag=null;win.style.translate='0px 0px'}
+function show(id){
+ if((id==='about')!==(active==='about'))reset();
+ active=id;win.hidden=false;win.dataset.open=id;
+ const next=id==='about'?home:products;
+ for(const entry of panels)entry.panel.inert=entry.id!==id;
+ if(content.firstElementChild!==next)content.replaceChildren(next);
+ content.scrollTop=0;
+ $('.windowbar > span').textContent=id==='about'?tr('About Me','关于我'):apps[id].name;
+ document.querySelectorAll('.dock button').forEach(b=>b.classList.toggle('active',b.dataset.win===id));
+}
+document.addEventListener('click',e=>{
+ const target=e.target.closest('[data-win],[data-act]');if(!target)return;
+ if(target.dataset.win){show(target.dataset.win);return}
+ const act=target.dataset.act;
+ if(act==='zoom'){reset();win.classList.toggle('big')}
+ else if(act==='close'&&active!=='about'){show('about')}
+ else{win.hidden=true;document.querySelectorAll('.active').forEach(b=>b.classList.remove('active'))}
+});
+bar.onpointerdown=e=>{
+ if(e.target.closest('button')||e.button!==0)return;
+ const r=win.getBoundingClientRect();
+ drag={x:e.clientX-dx,y:e.clientY-dy,left:r.left-dx,top:r.top-dy,width:r.width,height:r.height};
+ bar.setPointerCapture(e.pointerId)
+};
+bar.onpointermove=e=>{if(!drag)return;
+ dx=Math.max(4-drag.left,Math.min(innerWidth-drag.width-drag.left-4,e.clientX-drag.x));
+ dy=Math.max(39-drag.top,Math.min($('.dock').getBoundingClientRect().top-drag.height-drag.top-4,e.clientY-drag.y));
+ win.style.translate=dx+'px '+dy+'px'};
+bar.onlostpointercapture=()=>drag=null;
+addEventListener('resize',reset);
+// Escape can restore focus to the clicked launcher without starting keyboard navigation.
+addEventListener('pointerdown',()=>document.body.classList.add('pointer-input'),true);
+addEventListener('keydown',e=>{
+ if(e.key!=='Escape')document.body.classList.remove('pointer-input');
+ else if(!$('dialog[open]'))show('about');
+});
+$('#mode').onclick=e=>{const on=document.body.classList.toggle('night');e.currentTarget.innerHTML=ic(on?'sun':'moon',17);e.currentTarget.setAttribute('aria-pressed',String(on))};
+function tick(){$('time').textContent=new Date().toLocaleTimeString(document.documentElement.lang,{hour:'2-digit',minute:'2-digit',hour12:false})}
+tick();setInterval(tick,15000);
+setup();
+function openLinkedApp(){
+ const id=location.hash.slice(1);
+ if(!Object.hasOwn(apps,id))return;
+ show(id);
+ showcase.openStore(id);
+}
+const previousView=history.state?.languageView;
+show(previousView?.app||'about');
+if(previousView?.night)$('#mode').click();
+if(previousView?.details&&!location.hash)showcase.openStore(active);
+if(previousView)history.replaceState(null,'');
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-language]')){
+  history.replaceState({languageView:{app:active,night:document.body.classList.contains('night'),details:$('#appStore').open}},'');
+ }
+},true);
+openLinkedApp();
+addEventListener('hashchange',openLinkedApp);
+</script></body></html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1000 1000" role="img" aria-labelledby="title">
+  <title id="title">Just Do</title>
+  <rect x="100" y="100" width="800" height="800" rx="180" fill="#000"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="48" d="M248 420V374A64 64 0 0 1 312 310H390 M610 310H688A64 64 0 0 1 752 374V420 M752 580V626A64 64 0 0 1 688 690H610 M390 690H312A64 64 0 0 1 248 626V580"/>
+    <path stroke-width="58" d="M385 498L468 581L617 411"/>
+  </g>
+</svg>
