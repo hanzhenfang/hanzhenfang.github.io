@@ -3,7 +3,7 @@ const github='https://github.com/hanzhenfang', org='https://github.com/just-do-a
 const releases={todo:org+'/Just-Todo-Releases',shot:org+'/Just-Shot-Releases'};
 const apps={
  todo:{name:'Just Todo',desc:tr('One shortcut to jot it down.','一键唤出，记下眼前这件事。'),shortcut:'⌃ ⌥ T',info:tr('Press ⌃⌥T to add a task. Drag the list to the top or right edge to keep today’s tasks in sight.','按快捷键呼出悬浮清单，写完就回到原来的窗口。把面板拖到屏幕顶部或右侧，随时看一眼今天的待办。'),action:tr('Add','记下'),tags:[tr('Subtasks','子任务'),tr('Edge docking','贴边收起'),tr('Reminders','到期提醒')]},
- shot:{name:'Just Shot',desc:tr('Capture, annotate, and pin.','截下、标注，贴在屏幕一角。'),shortcut:'⌃ ⌥ S',info:tr('Select an area. Press Return to copy, A to pin, or S to scroll. Combine up to five shots locally.','框选后按回车复制，按 A 贴在屏幕上。按 S 开始滚动长截图，还能把多张截图拼成一张。图像都在本机处理。'),action:tr('Select','框选'),tags:[tr('Scrolling capture','滚动长截图'),tr('Pin','贴图'),tr('Combine','拼图')]}
+ shot:{name:'Just Shot',desc:tr('Screenshots and recordings.','截图标注，录制操作。'),shortcut:'⌃⌥S / ⌃⌥R',info:tr('Press ⌃⌥S to capture and mark up a screenshot. Press ⌃⌥R to record an area, then preview and share it as a GIF or MP4.','按 ⌃⌥S 截图，框选后可以标注、贴图或拼图。按 ⌃⌥R 录制一段操作，循环预览后导出 GIF 或 MP4。'),action:tr('Select','框选'),tags:[tr('GIF & MP4','GIF 与 MP4'),tr('Scrolling capture','滚动长截图'),tr('Pin','贴图'),tr('Combine','拼图')]}
 };
 const icons={
  git:'<path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.5 3.16-1.18 3.16-1.18.64 1.58.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.26 5.69.42.36.78 1.06.78 2.14v3.15c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/>',
@@ -24,7 +24,8 @@ const profileLinks=link('https://apisix.apache.org/','Apache APISIX')+tr(' and '
 const handle=link(github,ic('git')+' @hanzhenfang '+ic('arrow',14),'handle');
 function coffee(cls='',label=tr('Buy me a coffee','请我喝咖啡')){return '<button class="coffeeBtn '+cls+'" data-coffee>'+ic('coffee',19)+label+'</button>'}
 function appIcon(id){return '<img class="appicon" src="assets/'+id+'.png" alt="">'}
-function download(id,txt=tr('Download DMG','下载 DMG')){return '<a class="download" href="'+releases[id]+'/releases/latest/download/'+apps[id].name.replace(' ','')+'.dmg" aria-label="'+tr('Download '+apps[id].name+' for Mac','下载 '+apps[id].name+' 的 Mac 安装包')+'">'+ic('down')+txt+'</a>'}
+function installerName(id){return apps[id].name.replace(' ','')+'.dmg'}
+function download(id,txt=tr('Download DMG','下载 DMG')){return '<a class="download" href="'+releases[id]+'/releases/latest/download/'+installerName(id)+'" aria-label="'+tr('Download '+apps[id].name+' for Mac','下载 '+apps[id].name+' 的 Mac 安装包')+'">'+ic('down')+txt+'</a>'}
 const signed=tr('macOS 14+ · Apple silicon and Intel Macs','macOS 14+ · Apple 芯片和 Intel Mac');
 function installNote(id){
  return tr(

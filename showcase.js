@@ -36,43 +36,48 @@ const showcase = (() => {
       privacy:tr('Your tasks stay on your Mac. Export a JSON backup from Settings whenever you like.','待办保存在你的 Mac 上，可在设置中导出 JSON 备份。')
     },
     shot: {
-      version: '1.0.2', size: '1.79', key: '⌃ ⌥ S',
-      subtitle: tr('Capture, annotate, pin, and combine screenshots.','截图、标注、贴图和拼图，一次完成'),
-      tip: tr('What else can Just Shot do?','你可能好奇，Just Shot 除了截图，还能做什么？'),
-      intro: tr('The login page looks a little off. Capture the mockup and the build, combine the two shots, and point to the difference. Your teammate can pin the comparison beside their code while they make the fix.','“登录页好像有点歪。”把设计稿和测试页连着截下来，拼在一起，画个箭头。同事把这张图贴在代码旁边，边改边对照。'),
+      version: '1.1.0', size: '2.30', key: apps.shot.shortcut,
+      subtitle: tr('Annotate screenshots and record a demo as a GIF or MP4.','截图画重点，把操作录成 GIF 或 MP4。'),
+      tip: tr('How do I record a GIF with Just Shot?','怎么用 Just Shot 把操作录成 GIF？'),
+      intro: tr('A button jumps when you hover over it. Press ⌃⌥R and drag around the button. Start recording, listen for the three-second countdown, then move the pointer. Pause while you reload the page and resume to show it again.','“鼠标一移上去，按钮就跳了一下。”按 ⌃⌥R 框住按钮，点击「开始录制」。听完 3 秒倒计时提示音，再把鼠标移过去。想再演示一次，先暂停，刷新页面后继续录制。'),
       previews: [
         ['film',tr('Now it looks right.','这回顺眼了。'),tr('Can you spot the four-pixel difference?','两张截图一拼，小眼睛低了 4 像素。你看出来了吗？')],
+        ['recording',tr('Save a GIF or MP4','保存 GIF 或 MP4'),tr('Select Clipboard to copy without a file dialog. Select Folder to choose a name and location. With both checked, click Save & Copy.','只勾选「剪贴板」可直接复制。勾选「文件夹」时，可选择位置和文件名。像图中这样勾选两项，点击「保存并复制」即可。')],
         ['pins',tr('Pin three shots side by side','把三张图贴在屏幕顶部'),tr('Press A after each selection and drag each image to the top of the screen. The chart, log, and timing breakdown stay visible as you switch apps.','每次框选后按 A，把贴图拖到屏幕顶部。并排对照图表、日志和耗时明细，切换应用也能看到。')],
         ['markup',tr('Mark up the whole image','拼好后，在整图上标注'),tr('Combine at least two shots and press T. Draw a box around the 372 ms request and add an arrow. Press Esc to return to the layout.','拼好两张或更多图片后按 T。用红框圈出 372 ms 的请求，再画箭头。按 Esc 回到排版。')],
         ['select',tr('Select an area, then a tool','先选区域，再选工具'),tr('Press ⌃⌥S and drag to select an area. Keys 1 through 4 switch between rectangle, arrow, pixelation, and text.','按 ⌃⌥S 框选区域，按 1、2、3、4 切换矩形、箭头、马赛克和文字工具。')],
-        ['mark',tr('Point out the spike','让同事一眼看到峰值'),tr('Use a box, arrow, and note to mark the spike. Press Return to copy or ⌘S to save a PNG.','框选后用矩形、箭头和文字标出问题。按回车复制，或按 ⌘S 保存 PNG。')],
+        ['mark',tr('Point out the spike','让同事一眼看到峰值'),tr('Use a box, arrow, and note to mark the spike. Press Return to copy or ⌘S to save. Choose compressed JPEG or lossless PNG in Settings.','用矩形、箭头和文字标出问题。按回车复制，按 ⌘S 保存。可在设置里选择压缩的 JPEG 或无损的 PNG。')],
         ['result',tr('Copy just the selection','复制干净的选区'),tr('Keep the selected area and your annotations. The toolbar and the rest of the desktop stay out of the picture.','留下框内的内容和标注，工具栏和桌面不会出现在结果里。')],
         ['scroll',tr('Capture a long page','滚动截取整页'),tr('Select the scrollable area and press S before adding marks. Watch the height in the preview. Press C to copy or Return to annotate.','先框选滚动区域，在标注前按 S。预览显示当前高度。按 C 复制完整长图，按回车继续标注。')],
         ['references',tr('Pins on the left, shots on the right','左边看贴图，右边看连截'),tr('Your existing pins appear on the left and new captures on the right. Neither set of thumbnails appears in the final shot.','再次截图时，之前的贴图排在左侧，连截的图片排在右侧。两边的缩略图都不会出现在截图里。')],
         ['horizontal',tr('Compare side by side','横排对照两张图'),tr('After selecting an area, press ~ to take another shot. Press Return on the last one and choose the horizontal layout.','框选后按 ~ 继续截图，最后一次按回车进入拼图。选「横排」并列查看图表和日志。')],
         ['compose',tr('Stack or arrange freely','竖排与自由编辑'),tr('Stack the chart above the log, or drag individual images. Hold ⌥ to bypass snapping. Press R to retake the selected shot.','点「竖排」把图表放在日志上方。拖动单张图片调整位置，按住 ⌥ 可暂时关闭吸附，按 R 可重截选中的图。')],
-        ['shortcut',tr('Set a capture shortcut','换一组截图快捷键'),tr('Open shortcut settings from the menu bar and click the current shortcut to record a new one. You can restore ⌃⌥S at any time.','从菜单栏打开快捷键设置，点右侧按键组合重新录入。也可以恢复为 ⌃⌥S。')],
+        ['shortcut',tr('Customize your shortcuts','自定义快捷键'),tr('Open Settings from the menu bar to change the screenshot and recording shortcuts or assign a shortcut for full-screen captures.','从菜单栏打开设置，可以更换截图、录制快捷键，也能为全屏截图单独设置快捷键。')],
         ['type',tr('Text size and weight','调字号和粗细'),tr('Pick a preset or fine-tune the size with the plus and minus buttons. This example uses 20-point bold text.','选中文字工具，选择预设字号或用加减号微调。图中使用 20 磅粗体，方便突出结论。')],
         ['mosaic',tr('Pixelation options','自选马赛克颗粒'),tr('Press 3 to pixelate a rectangle or brush over scattered details. Choose from three block sizes.','按 3 切换到马赛克。大块内容用框选，零散内容用涂抹，颗粒大小有三档。')]
       ],
       groups: [
+        [tr('Record','录制'),'recording'],
         [tr('Capture','截图'),'select','mark','result','scroll'],
         [tr('Pin','贴图'),'pins','references'],
         [tr('Combine','拼图'),'horizontal','compose','markup'],
         [tr('Settings','个性设置'),'shortcut','type','mosaic']
       ],
       highlights: [
+        ['record',tr('Take a screenshot while recording','录制时也能截图'),tr('Use ⌃⌥S to capture and annotate an area, or take a full-screen screenshot. To keep the markup steps out of your demo, pause the recording first.','录制中按 ⌃⌥S 就能框选、标注，也可以直接截取全屏。想跳过标注过程，先暂停录制即可。')],
+        ['check',tr('Preview before sharing','先看回放，再决定怎么发'),tr('Stop to watch the loop. Choose GIF or MP4, adjust resolution, quality and frame rate, and check the estimated file size. Copy to the clipboard, save to a folder, or do both.','结束后循环预览，选 GIF 或 MP4，调整分辨率、画质和帧率，查看预计文件大小。可以复制到剪贴板、保存到文件夹，也可以同时勾选两项。')],
         ['key',tr('Copy with Return','框选后直接按回车'),tr('Press ⌃⌥S, drag to select, and press Return. Paste into a conversation with ⌘V.','按 ⌃⌥S 截图，按回车复制选区。在聊天窗口按 ⌘V 就能发给同事。')],
         ['pin',tr('Keep references in sight','把几张图贴在屏幕顶部'),tr('Press A to pin a shot, then drag it to the top edge. Keep up to five pins, scroll to zoom, or right-click to adjust opacity.','按 A 置顶，拖到屏幕上沿并排对照，最多保留五张。滚轮缩放，右键调透明度。')],
         ['layers',tr('Combine up to five shots','连截几张，拼成一张'),tr('Press ~ for another shot and Return to arrange them. Five shots line up automatically. Stack them or move them freely. Press R to retake one.','按 ~ 连截，按回车进入拼图。满五张时自动横排，也能改为竖排或自由摆放。选中一张按 R 就能单独重截。')],
         ['pen',tr('Draw across images','在整张拼图上画重点'),tr('With two or more shots, press T to annotate the entire canvas. Draw an arrow from a spike to a log entry. Press Esc to return to the layout.','排好两张以上的图，按 T 进入整图标注。箭头可以跨图指向同一条请求，按 Esc 返回排版。')],
         ['glow',tr('Capture a scrolling page','长页面也能一次截完'),tr('Select an area, press S, and scroll. Press C to copy the long image or Return to annotate it.','框选后按 S，再滚动页面。按 C 复制长图，或按回车继续标注。')],
-        ['key',tr('Make the tools yours','按习惯调整工具'),tr('Change the capture shortcut from the menu bar. Adjust text size, weight, pixelation mode, and block size as you work.','从菜单栏更改截图快捷键。标注时能调整文字大小和粗细，也能选马赛克的画法和颗粒。')]
+        ['key',tr('Set up Just Shot','按习惯调整工具'),tr('Switch between English and Simplified Chinese in Settings. Customize shortcuts and choose JPEG or PNG for saved screenshots.','在设置里切换简体中文或英语，自定义快捷键，选择将截图保存为 JPEG 或 PNG。')]
       ],
-      privacy:tr('Allow Screen Recording in macOS before your first capture. Just Shot processes images and annotations locally.','首次截图需要授予 macOS 录屏权限。截图与标注均在本机处理。')
+      privacy:tr('Grant Screen Recording permission in macOS before your first capture. Just Shot processes screenshots, annotations and recordings on your Mac. Recordings include the pointer and have no audio.','首次截图或录制前，请在 macOS 中授予录屏权限。截图、标注和录制都在本机处理。录制会保留鼠标指针，不录声音。')
     }
   };
   const symbols={
+    record:'M2 7Q2 5 4 5H14Q16 5 16 7V17Q16 19 14 19H4Q2 19 2 17Z M16 10L22 6V18L16 14',
     key:'M4 5H20Q22 5 22 7V17Q22 19 20 19H4Q2 19 2 17V7Q2 5 4 5Z M6 9h.2M10 9h.2M14 9h.2M18 9h.2M6 12h.2M10 12h.2M14 12h.2M18 12h.2M8 15h8',
     glow:'M2 12H7L10 4L14 20L17 12H22',
     layers:'M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17',
@@ -124,26 +129,29 @@ const showcase = (() => {
     if(type==='top'||type==='rail'){
       return '<div class="edgeShot '+type+'">'+img(type,alt)+(type==='rail'?img('rail-on'):'')+'</div><div class="edgeCopy">'+(type==='top'?tr('Seven more<br>at a glance.','还有 7 项，<br>抬眼就知道。'):tr('A gentle<br>glow.','安静地，<br>亮一下。'))+'</div>';
     }
+    if(type==='recording')return img(tr('recording-en','recording'),alt);
     if(type==='pins')return img('dashboard',tr('Service dashboard','服务监控'))+'<span class="pinRow">'+img('pin',tr('Request spike','请求峰值'))+img('pin-log',tr('Request log','请求日志'))+img('pin-time',tr('Timing breakdown','耗时明细'))+'</span>';
     if(type==='scroll')return img('dashboard',tr('Scrolling page','滚动页面'))+img('scroll',tr('Live scrolling preview','长截图实时预览'));
     return img(type,alt);
   }
   // Keep the stable download usable even when the public API is unavailable.
-  async function loadTodoRelease(facts){
+  async function loadRelease(id,facts){
+    const repo=releases[id], name=installerName(id);
     try {
-      const response=await fetch('https://api.github.com/repos/just-do-apps/Just-Todo-Releases/releases/latest',{
+      const api=repo.replace('https://github.com/','https://api.github.com/repos/');
+      const response=await fetch(api+'/releases/latest',{
         credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(6000)
       });
       if(!response.ok)return;
       const release=await response.json();
       if(release.draft||release.prerelease||!/^v\d+\.\d+\.\d+$/.test(release.tag_name))return;
-      const dmg=release.assets.find(asset=>asset.name==='JustTodo.dmg'&&asset.state==='uploaded');
+      const dmg=release.assets.find(asset=>asset.name===name&&asset.state==='uploaded');
       if(!Number.isSafeInteger(dmg?.size)||dmg.size<=0||
-         dmg.browser_download_url!==releases.todo+'/releases/download/'+release.tag_name+'/JustTodo.dmg')return;
+         dmg.browser_download_url!==repo+'/releases/download/'+release.tag_name+'/'+name)return;
       facts.querySelector('[data-version]').textContent=release.tag_name.slice(1);
       facts.querySelector('[data-size]').textContent=tr('','仅 ')+(dmg.size/1e6).toFixed(2)+' MB';
     } catch {
-      // The version fallback links to the public release without guessing its size.
+      // Leave the local release details or latest release link in place.
     }
   }
   function openStore(id){
@@ -167,7 +175,7 @@ const showcase = (() => {
         </div>
         <dl class="appFacts">
           <div><dt>${tr('Download','安装包')}</dt><dd data-size>${data.size?tr('','仅 ')+data.size+' MB':'DMG'}</dd></div>
-          <div><dt>${tr('Shortcut','默认快捷键')}</dt><dd>${data.key}</dd></div>
+          <div><dt>${id==='shot'?tr('Shortcuts','默认快捷键'):tr('Shortcut','默认快捷键')}</dt><dd>${data.key}</dd></div>
           <div><dt>${tr('Requires','系统要求')}</dt><dd>macOS 14+</dd></div>
           <div><dt>${tr('Version','版本')}</dt><dd data-version>${data.version||link(releases[id]+'/releases/latest',tr('Latest','最新版'))}</dd></div>
         </dl>
@@ -191,7 +199,7 @@ const showcase = (() => {
           ${link(releases[id]+'/releases/latest',tr('Releases & checksums ','版本与校验值 ')+ic('arrow',14))}
         </section>
       </div>`;
-    if(id==='todo')loadTodoRelease(store.querySelector('.appFacts'));
+    loadRelease(id,store.querySelector('.appFacts'));
     gallery=store.querySelector('.reel');
     gallery.onscroll=arrows;
     renderGroup(0);
@@ -228,7 +236,7 @@ const showcase = (() => {
     const {slide:idx,move,expand,group}=button.dataset;
     if(group!==undefined)renderGroup(Number(group));
     if(idx!==undefined)showSlide(Number(idx),true);
-    if(move)gallery.scrollBy({left:Number(move)*(gallery.children[1].offsetLeft-gallery.children[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    if(move&&items.length>1)gallery.scrollBy({left:Number(move)*(gallery.children[1].offsetLeft-gallery.children[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     if(expand!==undefined){
       const on=store.classList.toggle('maximized');
       button.setAttribute('aria-pressed',String(on));
@@ -266,7 +274,8 @@ const showcase = (() => {
         <p aria-live="polite"></p><button data-step="1" aria-label="${tr('Next preview','下一个预览')}">${ic('right')}</button></div>`;
     }
     viewer.querySelector('strong').textContent=title;
-    viewer.querySelector('small').textContent=(slide+1)+' / '+items.length;
+    viewer.querySelector('small').textContent=items.length>1?(slide+1)+' / '+items.length:'';
+    viewer.querySelectorAll('[data-step]').forEach(button=>button.disabled=items.length===1);
     viewer.querySelector('p').textContent=caption;
     const stage=viewer.querySelector('.mediaStage');
     const tag=type==='film'?'div':'button';
@@ -295,7 +304,7 @@ const showcase = (() => {
     if(b?.dataset.step)showSlide(slide+Number(b.dataset.step));
   };
   viewer.onkeydown=e=>{
-    if(e.target.closest('video'))return;
+    if(items.length===1||e.target.closest('video'))return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
       e.preventDefault();showSlide(slide+(e.key==='ArrowLeft'?-1:1));
     }

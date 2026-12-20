@@ -68,6 +68,7 @@
 .artwork{display:block;position:relative;overflow:hidden;isolation:isolate;border-radius:15px;aspect-ratio:1.6;background:linear-gradient(140deg,#e1f4fe,#c6d6ff)}
 .artwork img{user-select:none;position:absolute;object-fit:contain}
 .artwork>img:only-child{width:94%;height:91%;inset:0;margin:auto}
+.art-recording>img{filter:drop-shadow(0 3px 6px #213c6630)}
 .art-tomorrow{background:linear-gradient(135deg,#fff1ce,#ffc4a0)}
 .art-find,.art-pins{background:linear-gradient(130deg,#d2f6ec,#ade2ef)}
 .art-night{background:linear-gradient(130deg,#3b4e83,#17182c)}
@@ -116,6 +117,7 @@
 .filmStart svg{position:relative;width:60px;height:60px;border-radius:50%;padding:17px;background:#11192fd9;color:white}
 .filmStart:hover svg{background:#1579ea}
 .mediaCaption{flex:none;gap:18px;padding:14px 18px;font-size:14px;color:#434c61}
+.mediaCaption button:disabled{visibility:hidden}
 .mediaCaption p{text-align:center}
 @media(max-width:800px){
  .storeBody{padding:17px 22px 26px}.reel button{flex-basis:45%}.featureList{gap:18px}
@@ -129,6 +131,7 @@
  .appTitle h2{font-size:23px}.appTitle p{text-wrap:balance;margin:3px 0;font-size:12px}.appTitle a{font-size:12px}
  .getApp{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:4px}
  .getApp a{font-size:13px;padding:8px 15px}
+ #appStore[data-app=shot] .appFacts{grid-template-columns:1fr 1.25fr 1fr .75fr}
  .appFacts{padding:10px 0;margin-top:15px}.appFacts dt{font-size:10px}.appFacts dd{font-size:clamp(11px,3vw,14px);white-space:nowrap}
  .sectionTitle{margin:14px 0 11px}.storeBody h3{font-size:18px}
  .reel button{flex-basis:87%}.reel{gap:10px}
@@ -138,7 +141,7 @@
  .sectionTitle{gap:9px}
  .sectionTitle .filters{order:3;width:100%}
  .filters button{padding:0 3px;flex:1 0 auto;font-size:12px}
- .mediaStage:has(.art-today,.art-tomorrow,.art-night){aspect-ratio:1}
+ .mediaStage:has(.art-today,.art-tomorrow,.art-night,.art-recording){aspect-ratio:1}
  .mediaStage button.zoomed{width:275%}
 }
 @media(max-height:495px) and (orientation:landscape){
