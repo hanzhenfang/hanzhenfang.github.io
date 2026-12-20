@@ -8,7 +8,7 @@ const showcase = (() => {
       tip: tr('What makes Just Todo different?','你可能好奇，Just Todo 和别的待办工具有什么不同？'),
       intro: tr('Start with two lists, Today and Tomorrow. Jot down what matters, then tuck the list against the edge of your screen. No ads or project setup.','没有广告，也不用先建项目。打开清单，想想今天要做什么，哪些事明天再做。写完就把它推到屏幕边缘。'),
       previews: [
-        ['film',tr('A day in two poems','从两首宋词开始'),tr('Switch between Today and Tomorrow, tuck the list away, and set a quiet reminder.','在今天和明天之间切换，把清单收进屏幕边缘，再设定提醒。')],
+        ['film',tr('Sure, I’ll take a look.','好，我看一下。'),tr('One last task before heading home.','一场临时会，几条新消息，还有下班前的最后一件事。')],
         ['today',tr('Today · Liu Guo','今天 · 刘过'),tr('The first time you open Just Todo, Today contains a poem by Liu Guo about returning to a familiar riverbank twenty years later.','《唐多令·芦叶满汀洲》是首次打开 Just Todo 时「今天」里的默认内容。')],
         ['top',tr('At the top of your screen','顶部胶囊'),tr('The top edge shows your highest-priority task and how many more remain. Hover for a peek or click to keep the list open.','收起后，最重要的一件事和剩余数量留在顶部。悬停预览，单击保持展开。')],
         ['rail',tr('A quiet pulse on the right','右侧胶囊与呼吸灯'),tr('See today’s count by priority. With reminders on, the edge pulses in the color of your highest priority until you open the list.','右侧显示今天的总数和优先级分布。启用提醒后，边缘按最高优先级亮起，展开即停。')],
@@ -100,14 +100,24 @@ const showcase = (() => {
   function img(name,alt=''){
     return '<img src="'+root+name+'.png" alt="'+alt+'" draggable="false" loading="lazy" decoding="async">';
   }
-  function artwork([type,alt],large=false){
-    if(type==='film'){
-      const film=root+current+tr('-en','');
-      const cover=film+'-cover.jpg';
-      if(large)return '<video controls autoplay playsinline preload="metadata" aria-label="'+apps[current].name+tr(' demo',' 功能演示')+'" poster="'+cover+'" src="'+film+'.mp4"></video>';
-      const todo=current==='todo';
-      return img(todo?'today':'compose')+'<span class="filmTitle">'+(todo?tr('Start with<br>a poem.','今天，<br>从一首词<br>开始。'):tr('Piece it<br>together.','把线索，<br>拼在一起。'))+'</span><span class="playTime"><svg viewBox="0 0 14 14" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M3 1L13 7 3 13Z"/></svg> 0:24</span><span class="filmInfo">4K · 60 fps</span>';
+  function filmArtwork(title,large){
+    const todo=current==='todo';
+    if(!large){
+      const play=`<span class="playTime"><svg viewBox="0 0 14 14" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M3 1L13 7 3 13Z"/></svg> ${todo?'1:00':'0:24'}</span>`;
+      if(todo)return `<img src="${root}todo-wide-cover.jpg" alt="" draggable="false">${play}`;
+      return img('compose')+`<span class="filmTitle">${tr('Piece it<br>together.','把线索，<br>拼在一起。')}</span>${play}<span class="filmInfo">4K · 60 fps</span>`;
     }
+    // Choose once per opening so rotating the device won't restart the video.
+    const layout=matchMedia('(orientation: portrait)').matches?'mobile':'wide';
+    const film=root+(todo?'todo-'+layout:tr('shot-en','shot'));
+    const tracks=todo?`
+      <track kind="subtitles" srclang="en" label="English" src="${root}todo-en.vtt" ${tr('default','')}>
+      <track kind="captions" srclang="zh" label="中文" src="${root}todo-zh.vtt">`:'';
+    return `<video controls autoplay playsinline preload="metadata" aria-label="${apps[current].name} · ${title}"
+      ${todo?`data-layout="${layout}"`:''} poster="${film}-cover.jpg" src="${film}.mp4">${tracks}</video>`;
+  }
+  function artwork([type,alt],large=false){
+    if(type==='film')return filmArtwork(alt,large);
     if(type==='top'||type==='rail'){
       return '<div class="edgeShot '+type+'">'+img(type,alt)+(type==='rail'?img('rail-on'):'')+'</div><div class="edgeCopy">'+(type==='top'?tr('Seven more<br>at a glance.','还有 7 项，<br>抬眼就知道。'):tr('A gentle<br>glow.','安静地，<br>亮一下。'))+'</div>';
     }
@@ -164,6 +174,8 @@ const showcase = (() => {
     gallery.onscroll=arrows;
     renderGroup(0);
     if(!store.open)store.showModal();
+    // Keep a manually opened app shareable without triggering hashchange again.
+    if(location.hash!=='#'+id)history.replaceState(history.state,'','#'+id);
     store.querySelector('.storeBody').scrollTop=0;
     arrows();
   }
@@ -202,9 +214,11 @@ const showcase = (() => {
     }
   };
   store.onclose=()=>{
+    if(store.open)return;
+    if(viewer.open)viewer.close();
     store.classList.remove('maximized');
     store.replaceChildren();
-    if(location.hash==='#'+current)history.replaceState(null,'',location.pathname+location.search);
+    if(location.hash==='#'+current)history.replaceState(history.state,'',location.pathname+location.search);
   };
   function stopVideo(){
     const video=viewer.querySelector('video');

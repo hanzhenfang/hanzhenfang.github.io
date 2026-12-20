@@ -131,7 +131,7 @@ html:lang(en) .deskitem{white-space:nowrap}
 @media(max-width:740px){.bar .optional{display:none}}
 @media(max-width:400px){.bar time{display:none}.appfooter .coffeeBtn{padding-inline:7px}.appfooter{padding-inline:12px}}
 @media(max-width:350px){.bar [data-coffee] svg,.appfooter .coffeeBtn svg{display:none}.appfooter .handle{gap:4px}}
-</style><link rel="stylesheet" href="showcase.css?v=lang2"></head>
+</style><link rel="stylesheet" href="showcase.css?v=film1"></head>
 <body>
 <div class="back"></div><div class="tint"></div>
 <nav class="bar"></nav><div class="shortcuts"></div>
@@ -139,7 +139,7 @@ html:lang(en) .deskitem{white-space:nowrap}
 <div class="dock"></div>
 <script src="i18n.js?v=lang2"></script>
 <script src="common.js?v=lang2"></script>
-<script src="showcase.js?v=lang2"></script>
+<script src="showcase.js?v=film1"></script>
 <script>
 document.title=tr('FancyOS · Zhenfang Han','FancyOS · 韩振方');
 const $=q=>document.querySelector(q),win=$('#window'),content=$('#content'),bar=$('.windowbar');
@@ -255,18 +255,20 @@ tick();setInterval(tick,15000);
 setup();
 function openLinkedApp(){
  const id=location.hash.slice(1);
- if(!Object.hasOwn(apps,id))return;
+ if(!Object.hasOwn(apps,id)){
+  if($('#appStore').open)$('#appStore').close();
+  return;
+ }
  show(id);
  showcase.openStore(id);
 }
 const previousView=history.state?.languageView;
 show(previousView?.app||'about');
 if(previousView?.night)$('#mode').click();
-if(previousView?.details&&!location.hash)showcase.openStore(active);
 if(previousView)history.replaceState(null,'');
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-language]')){
-  history.replaceState({languageView:{app:active,night:document.body.classList.contains('night'),details:$('#appStore').open}},'');
+  history.replaceState({languageView:{app:active,night:document.body.classList.contains('night')}},'');
  }
 },true);
 openLinkedApp();
