@@ -164,7 +164,7 @@ const showcase = (() => {
     const base=root+current+'-';
     if(!large){
       const time=current==='shot'?'0:59.6 · 1080p · 60 fps':'1:00';
-      return `<img src="${base}wide-cover.jpg" alt="" draggable="false" decoding="async"><span class="playTime">${playIcon} ${time}</span>`;
+      return `<img src="${root}thumbs/${current}-wide-cover.webp" alt="" draggable="false" decoding="async"><span class="playTime">${playIcon} ${time}</span>`;
     }
     const layout=matchMedia('(orientation: portrait)').matches?'mobile':'wide';
     return `<button class="filmStart" data-layout="${layout}" aria-label="${tr('Play video','播放视频')} · ${title}">
@@ -173,15 +173,19 @@ const showcase = (() => {
   function playFilm(container,title){
     const layout=matchMedia('(orientation: portrait)').matches?'mobile':'wide';
     const base=root+current+'-',film=base+layout,src=film+'.mp4';
-    // Reuse the actual media element, including any in-flight range request.
-    // The local preview layouts and direct app links can start without a buffer.
-    const pool=typeof previewVideos==='undefined'?null:previewVideos;
-    let video=pool?.get(src);
-    pool?.delete(src);
-    if(!video||video.error){
-      video=document.createElement('video');
-      video.src=src;
+    const video=document.createElement('video');
+    const url=typeof previewFilms==='undefined'?src:previewFilms.playbackURL(src);
+    if(url!==src){
+      // A stale or interrupted buffered stream can always fall back to the original.
+      video.addEventListener('error',()=>{
+        if(!video.isConnected||!video.hasAttribute('src'))return;
+        const position=video.currentTime;
+        video.src=src;
+        if(position)video.currentTime=position;
+        video.play().catch(()=>{});
+      },{once:true});
     }
+    video.src=url;
     video.controls=true;
     video.playsInline=true;
     video.dataset.layout=layout;
@@ -198,7 +202,8 @@ const showcase = (() => {
     if(type==='film')return filmArtwork(alt,large);
     const img=(name,label='')=>{
       const source=large||!previewObserver?'src':'data-src';
-      return `<img ${source}="${root+name}.png" alt="${label}" draggable="false" decoding="async">`;
+      const path=large?name+'.png':'thumbs/'+name+'.webp';
+      return `<img ${source}="${root+path}" alt="${label}" draggable="false" decoding="async">`;
     };
     if(type==='top'||type==='rail'){
       return '<div class="edgeShot '+type+'">'+img(type,alt)+(type==='rail'?img('rail-on'):'')+'</div><div class="edgeCopy">'+(type==='top'?tr('Seven more<br>at a glance.','还有 7 项，<br>抬眼就知道。'):tr('A gentle<br>glow.','安静地，<br>亮一下。'))+'</div>';

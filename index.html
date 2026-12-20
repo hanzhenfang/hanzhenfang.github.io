@@ -270,8 +270,8 @@ function load(url){
  if(resources.has(url))return resources.get(url);
  const css=url.endsWith('.css');
  const el=document.createElement(css?'link':'script');
- if(css){el.rel='stylesheet';el.href=url+'?v=home2'}
- else{el.src=url+'?v=home2'}
+ if(css){el.rel='stylesheet';el.href=url+'?v=home3'}
+ else{el.src=url+'?v=home3'}
  const ready=new Promise((resolve,reject)=>{
   el.onload=resolve;
   el.onerror=()=>{resources.delete(url);el.remove();reject(new Error(url))};
@@ -286,45 +286,109 @@ const isApp=id=>id==='todo'||id==='shot';
 let active='about',drag=null,dx=0,dy=0;
 let products,openDialog,request=0,noticeTimer;
 const notice=$('#status');
-// Give the first screen exclusive use of the network. A visible, idle visit
-// warms only the two videos for the current orientation, without autoplay.
-const previewVideos=new Map();
-let warmTimer,warmIdle,warmed=false;
-function cancelWarmup(){
- clearTimeout(warmTimer);
- if(warmIdle!==undefined)cancelIdleCallback(warmIdle);
-}
-function canWarm(){
- const network=navigator.connection;
- return !warmed&&document.readyState==='complete'&&!document.hidden&&active==='about'
-  &&!isApp(location.hash.slice(1))&&!$('dialog[open]')&&!network?.saveData
-  &&!['slow-2g','2g','3g'].includes(network?.effectiveType);
-}
-function warmFilms(){
- if(!canWarm())return;
- warmed=true;
- const layout=matchMedia('(orientation: portrait)').matches?'mobile':'wide';
- for(const id of ['todo','shot']){
-  const src='assets/tour/'+id+'-'+layout+'.mp4';
-  const video=document.createElement('video');
-  video.preload='auto';
-  video.playsInline=true;
-  video.src=src;
-  previewVideos.set(src,video);
+// Let the desktop finish first. Idle visits only request the first 500 kB
+// of each film. An intentional hover or launch extends just that film.
+const previewFilms=(()=>{
+ const pending=new Map();
+ let workers;
+ try{workers=navigator.serviceWorker}catch{}
+ const canBuffer=()=>!document.hidden&&!navigator.connection?.saveData
+  &&!['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType)
+  &&workers&&'caches' in window;
+ const film=id=>'assets/tour/'+id+'-'+(matchMedia('(orientation: portrait)').matches?'mobile':'wide')+'.mp4';
+ let registration,warmTimer,idle,hoverTimer,hoverTarget,warmed=false;
+ async function fill(src,limit,signal){
+  const cache=await caches.open('fancy-film-starts-v1');
+  let saved=await cache.match(src);
+  if(saved&&Date.now()-Number(saved.headers.get('X-Saved'))>600000)saved=null;
+  const start=Number(saved?.headers.get('X-Length')||0);
+  if(start>=limit||signal.aborted||!canBuffer())return;
+  const headers={Range:'bytes='+start+'-'+(limit-1)};
+  const tag=saved?.headers.get('ETag');
+  if(tag&&!tag.startsWith('W/'))headers['If-Range']=tag;
+  const part=await fetch(src,{headers,signal,priority:'low',cache:'no-store'});
+  const range=part.headers.get('Content-Range')?.match(/^bytes (\d+)-(\d+)\/(\d+)$/);
+  // A server that ignores Range must never turn a warm-up into a full download.
+  if(part.status!==206||!range||+range[1]!==start||+range[2]!==limit-1||
+     (part.headers.has('Content-Length')&&+part.headers.get('Content-Length')!==limit-start)||
+     (tag&&part.headers.get('ETag')!==tag)){
+   await part.body?.cancel();
+   return;
+  }
+  const chunk=await part.blob();
+  const bytes=saved?new Blob([await saved.blob(),chunk]):chunk;
+  if(bytes.size!==limit)return;
+  // Cache Storage accepts complete responses, not a raw 206.
+  await cache.put(src,new Response(bytes,{headers:{
+   'X-Length':String(limit),'X-Total':range[3],'X-Saved':String(Date.now()),'ETag':part.headers.get('ETag')||''
+  }}));
  }
-}
-function scheduleFilms(){
- cancelWarmup();
- if(!canWarm())return;
- warmTimer=setTimeout(()=>{
-  if(window.requestIdleCallback)warmIdle=requestIdleCallback(warmFilms,{timeout:1500});
-  else warmFilms();
- },2000);
-}
-addEventListener('load',scheduleFilms,{once:true});
-document.addEventListener('visibilitychange',scheduleFilms);
-document.addEventListener('close',scheduleFilms,true);
-navigator.connection?.addEventListener('change',scheduleFilms);
+ function requestStart(src,limit){
+  const previous=pending.get(src);
+  if(previous?.limit>=limit)return;
+  const controller=previous?.controller||new AbortController();
+  const ready=Promise.resolve(previous?.ready).then(()=>fill(src,limit,controller.signal)).catch(()=>{});
+  pending.set(src,{limit,ready,controller});
+ }
+ function extend(id){
+  if(!canBuffer())return;
+  // Register only on app interest. Unsupported browsers keep native MP4 playback.
+  registration??=workers.register('./film-worker.js').catch(()=>null);
+  requestStart(film(id),1500000);
+ }
+ function playbackURL(src){
+  // Never wait on a preload in the click handler. Stop any speculative
+  // request and use just the bytes already committed to the cache.
+  const entry=pending.get(src);
+  entry?.controller.abort();
+  const controlled=workers?.controller?.scriptURL===new URL('film-worker.js',location.href).href;
+  return controlled&&entry?src+'?preview':src;
+ }
+ function cancel(){
+  clearTimeout(warmTimer);
+  if(idle!==undefined)cancelIdleCallback(idle);
+ }
+ function atHome(){
+  return !warmed&&canBuffer()&&document.readyState==='complete'&&active==='about'
+   &&!isApp(location.hash.slice(1))&&!$('dialog[open]');
+ }
+ function warm(){
+  if(!atHome())return;
+  warmed=true;
+  for(const id of ['todo','shot'])requestStart(film(id),500000);
+ }
+ function schedule(){
+  cancel();
+  if(!atHome())return;
+  warmTimer=setTimeout(()=>{
+   if(window.requestIdleCallback)idle=requestIdleCallback(warm,{timeout:1500});
+   else warm();
+  },2000);
+ }
+ function leave(){
+  clearTimeout(hoverTimer);
+  hoverTarget=null;
+ }
+ // Only actual pointer motion counts. A parked pointer over a newly drawn
+ // launcher, a quick pass across the Dock or a tap should not start buffering.
+ document.addEventListener('pointermove',event=>{
+  if(event.pointerType==='touch'||event.buttons)return leave();
+  const button=event.target.closest('[data-win="todo"],[data-win="shot"]');
+  if(button===hoverTarget)return;
+  leave();
+  if(!button)return;
+  hoverTarget=button;
+  hoverTimer=setTimeout(()=>{if(button.matches(':hover'))extend(button.dataset.win)},400);
+ });
+ document.addEventListener('pointerout',event=>{
+  if(hoverTarget&&!hoverTarget.contains(event.relatedTarget))leave();
+ });
+ addEventListener('load',schedule,{once:true});
+ document.addEventListener('visibilitychange',()=>{leave();schedule()});
+ document.addEventListener('close',schedule,true);
+ navigator.connection?.addEventListener('change',schedule);
+ return {extend,schedule,cancel,playbackURL};
+})();
 
 function reset(){dx=dy=0;drag=null;win.style.translate='0px 0px'}
 function clearPending(){
@@ -353,11 +417,14 @@ function dismissPendingLink(){
 async function launch(id,details=false){
  if(!details)dismissPendingLink();
  clearPending();
- if(id==='about'){show(id);scheduleFilms();return}
- cancelWarmup();
+ if(id==='about'){show(id);previewFilms.schedule();return}
+ previewFilms.cancel();
  const current=request;
  const files=['common.css','common.js'];
- if(isApp(id))files.push('showcase.css','showcase.js');
+ if(isApp(id)){
+  files.push('showcase.css','showcase.js');
+  previewFilms.extend(id);
+ }
  noticeTimer=setTimeout(()=>{
   notice.textContent=tr('Loading…','加载中…');
   notice.hidden=false;
@@ -423,7 +490,7 @@ function openLinkedApp(){
  if(isApp(id)){launch(id,true);return}
  clearPending();
  if(products)showcase.closeFromHistory();
- scheduleFilms();
+ previewFilms.schedule();
 }
 const previousView=history.state?.languageView;
 if(previousView?.night)$('#mode').click();
