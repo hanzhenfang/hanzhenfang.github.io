@@ -3,7 +3,7 @@ const showcase = (() => {
   const root = 'assets/tour/';
   const catalog = {
     todo: {
-      version: '1.3.1', size: '2.57', key: '⌃ ⌥ T',
+      key: '⌃ ⌥ T',
       subtitle: tr('A quiet to-do list at the edge of your screen, so you can focus on the task at hand.','一张留在桌面边缘的“无声”Todo List，让你聚焦于你的事情。'),
       tip: tr('What makes Just Todo different?','你可能好奇，Just Todo 和别的待办工具有什么不同？'),
       intro: tr('Start with two lists, Today and Tomorrow. Jot down what matters, then tuck the list against the edge of your screen. No ads or project setup.','没有广告，也不用先建项目。打开清单，想想今天要做什么，哪些事明天再做。写完就把它推到屏幕边缘。'),
@@ -128,6 +128,24 @@ const showcase = (() => {
     if(type==='scroll')return img('dashboard',tr('Scrolling page','滚动页面'))+img('scroll',tr('Live scrolling preview','长截图实时预览'));
     return img(type,alt);
   }
+  // Keep the stable download usable even when the public API is unavailable.
+  async function loadTodoRelease(facts){
+    try {
+      const response=await fetch('https://api.github.com/repos/just-do-apps/Just-Todo-Releases/releases/latest',{
+        credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(6000)
+      });
+      if(!response.ok)return;
+      const release=await response.json();
+      if(release.draft||release.prerelease||!/^v\d+\.\d+\.\d+$/.test(release.tag_name))return;
+      const dmg=release.assets.find(asset=>asset.name==='JustTodo.dmg'&&asset.state==='uploaded');
+      if(!Number.isSafeInteger(dmg?.size)||dmg.size<=0||
+         dmg.browser_download_url!==releases.todo+'/releases/download/'+release.tag_name+'/JustTodo.dmg')return;
+      facts.querySelector('[data-version]').textContent=release.tag_name.slice(1);
+      facts.querySelector('[data-size]').textContent=tr('','仅 ')+(dmg.size/1e6).toFixed(2)+' MB';
+    } catch {
+      // The version fallback links to the public release without guessing its size.
+    }
+  }
   function openStore(id){
     if(viewer.open)viewer.close();
     current=id;
@@ -148,10 +166,10 @@ const showcase = (() => {
           <div class="getApp">${download(id,tr('Download DMG','下载 DMG'))}<span>${tr('Free for Mac','免费下载 · 适用于 Mac')}</span></div>
         </div>
         <dl class="appFacts">
-          <div><dt>${tr('Download','安装包')}</dt><dd>${tr('','仅 ')}${data.size} MB</dd></div>
+          <div><dt>${tr('Download','安装包')}</dt><dd data-size>${data.size?tr('','仅 ')+data.size+' MB':'DMG'}</dd></div>
           <div><dt>${tr('Shortcut','默认快捷键')}</dt><dd>${data.key}</dd></div>
           <div><dt>${tr('Requires','系统要求')}</dt><dd>macOS 14+</dd></div>
-          <div><dt>${tr('Version','版本')}</dt><dd>${data.version}</dd></div>
+          <div><dt>${tr('Version','版本')}</dt><dd data-version>${data.version||link(releases[id]+'/releases/latest',tr('Latest','最新版'))}</dd></div>
         </dl>
         <section class="appGallery">
           <div class="sectionTitle"><h3>${tr('Previews','预览')}</h3>
@@ -173,6 +191,7 @@ const showcase = (() => {
           ${link(releases[id]+'/releases/latest',tr('Releases & checksums ','版本与校验值 ')+ic('arrow',14))}
         </section>
       </div>`;
+    if(id==='todo')loadTodoRelease(store.querySelector('.appFacts'));
     gallery=store.querySelector('.reel');
     gallery.onscroll=arrows;
     renderGroup(0);
