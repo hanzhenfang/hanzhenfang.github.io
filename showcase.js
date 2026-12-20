@@ -35,7 +35,7 @@ const showcase = (() => {
       privacy:tr('Your tasks stay on your Mac. Export a JSON backup from Settings whenever you like.','待办保存在你的 Mac 上，可在设置中导出 JSON 备份。')
     },
     shot: {
-      version: '1.1.0', size: '2.30',
+      version: '1.2.0', size: '2.34',
       subtitle: tr('Annotate screenshots and record a demo as a GIF or MP4.','截图画重点，把操作录成 GIF 或 MP4。'),
       tip: tr('How do I record a GIF with Just Shot?','怎么用 Just Shot 把操作录成 GIF？'),
       intro: tr('A button jumps when you hover over it. Press ⌃⌥R and drag around the button. Start recording, listen for the three-second countdown, then move the pointer. Pause while you reload the page and resume to show it again.','“鼠标一移上去，按钮就跳了一下。”按 ⌃⌥R 框住按钮，点击「开始录制」。听完 3 秒倒计时提示音，再把鼠标移过去。想再演示一次，先暂停，刷新页面后继续录制。'),
@@ -51,7 +51,7 @@ const showcase = (() => {
         ['references',tr('Pins on the left, shots on the right','左边看贴图，右边看连截'),tr('Your existing pins appear on the left and new captures on the right. Neither set of thumbnails appears in the final shot.','再次截图时，之前的贴图排在左侧，连截的图片排在右侧。两边的缩略图都不会出现在截图里。')],
         ['horizontal',tr('Compare side by side','横排对照两张图'),tr('After selecting an area, press ~ to take another shot. Press Return on the last one and choose the horizontal layout.','框选后按 ~ 继续截图，最后一次按回车进入拼图。选「横排」并列查看图表和日志。')],
         ['compose',tr('Stack or arrange freely','竖排与自由编辑'),tr('Stack the chart above the log, or drag individual images. Hold ⌥ to bypass snapping. Press R to retake the selected shot.','点「竖排」把图表放在日志上方。拖动单张图片调整位置，按住 ⌥ 可暂时关闭吸附，按 R 可重截选中的图。')],
-        ['shortcut',tr('Customize your shortcuts','自定义快捷键'),tr('Open Settings from the menu bar to change the screenshot and recording shortcuts or assign a shortcut for full-screen captures.','从菜单栏打开设置，可以更换截图、录制快捷键，也能为全屏截图单独设置快捷键。')],
+        ['shortcut',tr('Customize your shortcuts','自定义快捷键'),tr('Open Settings → Shortcuts to change capture and recording keys. Set an alternate key to capture menus that close when you use the main shortcut.','在「设置 → 快捷键」中更改截图和录制快捷键。主快捷键会让菜单消失时，可以用备用键截图。')],
         ['type',tr('Text size and weight','调字号和粗细'),tr('Pick a preset or fine-tune the size with the plus and minus buttons. This example uses 20-point bold text.','选中文字工具，选择预设字号或用加减号微调。图中使用 20 磅粗体，方便突出结论。')],
         ['mosaic',tr('Pixelation options','自选马赛克颗粒'),tr('Press 3 to pixelate a rectangle or brush over scattered details. Choose from three block sizes.','按 3 切换到马赛克。大块内容用框选，零散内容用涂抹，颗粒大小有三档。')]
       ],
