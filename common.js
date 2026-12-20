@@ -23,7 +23,10 @@ function link(href,txt,cls=''){return '<a class="'+cls+'" href="'+href+'"'+exter
 const profileLinks=link('https://apisix.apache.org/','Apache APISIX')+tr(' and ',' 和 ')+link('https://docs.api7.ai/ai-gateway','AISIX');
 const handle=link(github,ic('git')+' @hanzhenfang '+ic('arrow',14),'handle');
 function coffee(cls='',label=tr('Buy me a coffee','请我喝咖啡')){return '<button class="coffeeBtn '+cls+'" data-coffee>'+ic('coffee',19)+label+'</button>'}
-function appIcon(id){return '<img class="appicon" src="assets/'+id+'.png" alt="">'}
+function iconSrc(file){
+ return document.querySelector('img[data-icon="'+file+'"]')?.src||'assets/'+file;
+}
+function appIcon(id){return '<img class="appicon" src="'+iconSrc(id+'.webp')+'" alt="">'}
 function installerName(id){return apps[id].name.replace(' ','')+'.dmg'}
 function download(id,txt=tr('Download DMG','下载 DMG')){return '<a class="download" href="'+releases[id]+'/releases/latest/download/'+installerName(id)+'" aria-label="'+tr('Download '+apps[id].name+' for Mac','下载 '+apps[id].name+' 的 Mac 安装包')+'">'+ic('down')+txt+'</a>'}
 const signed=tr('macOS 14+ · Apple silicon and Intel Macs','macOS 14+ · Apple 芯片和 Intel Mac');
@@ -112,7 +115,7 @@ function product(id){
 }
 function coffeeContent(){
  return `<div class="receipt">
-  <img class="mug" src="assets/cup.svg" alt="">
+  <img class="mug" src="${iconSrc('cup.svg')}" alt="">
   <h2>${tr('Buy Fancy a coffee','请 Fancy 喝杯咖啡')}</h2>
   <p>${tr('If these little apps helped you, thanks for the coffee!','如果这些小工具帮到了你，谢谢你的支持！')}</p>
   <div class="paymentCodes">
@@ -135,7 +138,7 @@ function profile(){
  <p>${tr(`I work with ${profileLinks} on the API7 Service Support team.`,`我是 API7 服务支持团队的一员，日常和 ${profileLinks} 打交道。`)}</p>
  <p>${tr(`In my spare time I build Mac apps at ${group} to put everyday tasks a shortcut away.`,`工作之外，我在 ${group} 做 macOS 工具。想把每天重复的事，变成一个快捷键。`)}</p>${coffee()}</div>`
 }
-function setup(){
+function createDialog(){
  const dialog=document.createElement('dialog');dialog.id='modal';document.body.append(dialog);
  dialog.onclose=()=>dialog.replaceChildren();
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
@@ -148,6 +151,10 @@ function setup(){
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;dialog.querySelector('button').focus({preventScroll:true})
  }
+ return open;
+}
+function setup(){
+ const open=createDialog();
  document.addEventListener('click',e=>{
   const btn=e.target.closest('[data-coffee],[data-product],[data-bio]');
   if(btn)open(btn.hasAttribute('data-coffee')?'coffee':btn.dataset.product||'bio')

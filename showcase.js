@@ -3,7 +3,6 @@ const showcase = (() => {
   const root = 'assets/tour/';
   const catalog = {
     todo: {
-      key: '⌃ ⌥ T',
       subtitle: tr('A quiet to-do list at the edge of your screen, so you can focus on the task at hand.','一张留在桌面边缘的“无声”Todo List，让你聚焦于你的事情。'),
       tip: tr('What makes Just Todo different?','你可能好奇，Just Todo 和别的待办工具有什么不同？'),
       intro: tr('Start with two lists, Today and Tomorrow. Jot down what matters, then tuck the list against the edge of your screen. No ads or project setup.','没有广告，也不用先建项目。打开清单，想想今天要做什么，哪些事明天再做。写完就把它推到屏幕边缘。'),
@@ -36,7 +35,7 @@ const showcase = (() => {
       privacy:tr('Your tasks stay on your Mac. Export a JSON backup from Settings whenever you like.','待办保存在你的 Mac 上，可在设置中导出 JSON 备份。')
     },
     shot: {
-      version: '1.1.0', size: '2.30', key: apps.shot.shortcut,
+      version: '1.1.0', size: '2.30',
       subtitle: tr('Annotate screenshots and record a demo as a GIF or MP4.','截图画重点，把操作录成 GIF 或 MP4。'),
       tip: tr('How do I record a GIF with Just Shot?','怎么用 Just Shot 把操作录成 GIF？'),
       intro: tr('A button jumps when you hover over it. Press ⌃⌥R and drag around the button. Start recording, listen for the three-second countdown, then move the pointer. Pause while you reload the page and resume to show it again.','“鼠标一移上去，按钮就跳了一下。”按 ⌃⌥R 框住按钮，点击「开始录制」。听完 3 秒倒计时提示音，再把鼠标移过去。想再演示一次，先暂停，刷新页面后继续录制。'),
@@ -95,6 +94,64 @@ const showcase = (() => {
   viewer.setAttribute('aria-labelledby','mediaTitle');
   document.body.append(store,viewer);
   let current, slide, gallery, items;
+  function createProducts(){
+    const products=document.createElement('div');
+    products.className='products';
+    for(const id of Object.keys(apps)){
+      const template=document.createElement('template');
+      template.innerHTML=product(id);
+      const panel=template.content.firstElementChild;
+      panel.dataset.app=id;
+      addTip(panel,id);
+      products.append(panel);
+    }
+    // English readings of the two poems in the app’s starter lists.
+    const firstRun = tr([
+      [
+        "Reeds on the Islet",
+        "Liu Guo",
+        "Reeds on the islet, cold sand in the shallows.",
+        "Twenty years on, I climb the southern tower again.",
+        "My boat barely moored, mid-autumn is near.",
+        "At Yellow Crane Tower, where are my old friends?",
+        "The same hills and rivers, a new sorrow.",
+        "With wine and osmanthus, still we cannot sail as we did in our youth."
+      ],
+      [
+        "Waves Sifting Sand",
+        "Ouyang Xiu",
+        "A toast to the east wind. Stay a little longer.",
+        "Willows line the road east of Luoyang.",
+        "We walked hand in hand among the flowers.",
+        "So brief our meetings, so long our regrets.",
+        "This year’s blossoms outshine last year’s red.",
+        "Next year, finer still. Who will share them with me?"
+      ]
+    ],[
+      [
+        "《唐多令·芦叶满汀洲》",
+        "刘过",
+        "芦叶满汀洲，寒沙带浅流。",
+        "二十年重过南楼。",
+        "柳下系船犹未稳，能几日，又中秋。",
+        "黄鹤断矶头，故人今在否？",
+        "旧江山浑是新愁。",
+        "欲买桂花同载酒，终不似，少年游。"
+      ],
+      [
+        "《浪淘沙》",
+        "欧阳修",
+        "把酒祝东风，且共从容。",
+        "垂杨紫陌洛城东。",
+        "总是当时携手处，游遍芳丛。",
+        "聚散苦匆匆，此恨无穷。",
+        "今年花胜去年红。",
+        "可惜明年花更好，知与谁同？"
+      ]
+    ]);
+    initDemos(products,firstRun);
+    return products;
+  }
   function addTip(panel,id){
     const tip=document.createElement('div');
     tip.className='discover';
@@ -102,30 +159,47 @@ const showcase = (() => {
     tip.querySelector('button').onclick=()=>openStore(id);
     panel.querySelector('.actions').before(tip);
   }
-  function img(name,alt=''){
-    return '<img src="'+root+name+'.png" alt="'+alt+'" draggable="false" loading="lazy" decoding="async">';
-  }
   const playIcon='<svg viewBox="0 0 14 14" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M3 1L13 7 3 13Z"/></svg>';
-  function filmArtwork(title,large,play){
+  function filmArtwork(title,large){
     const base=root+current+'-';
     if(!large){
       const time=current==='shot'?'0:59.6 · 1080p · 60 fps':'1:00';
-      return `<img src="${base}wide-cover.jpg" alt="" draggable="false"><span class="playTime">${playIcon} ${time}</span>`;
+      return `<img src="${base}wide-cover.jpg" alt="" draggable="false" decoding="async"><span class="playTime">${playIcon} ${time}</span>`;
     }
-    // Pick a source on play. Resizing the open player never replaces that source.
     const layout=matchMedia('(orientation: portrait)').matches?'mobile':'wide';
-    const film=base+layout;
-    // Browsing back to the film with the gallery arrows must not start a download.
-    if(!play)return `<button class="filmStart" data-layout="${layout}" aria-label="${tr('Play video','播放视频')} · ${title}">
-      <img src="${film}-cover.jpg" alt="">${playIcon}</button>`;
-    return `<video controls autoplay playsinline preload="metadata" aria-label="${apps[current].name} · ${title}"
-      data-layout="${layout}" poster="${film}-cover.jpg" src="${film}.mp4">
-      <track kind="subtitles" srclang="en" label="English" src="${base}en.vtt" ${tr('default','')}>
-      <track kind="captions" srclang="zh" label="中文" src="${base}zh.vtt">
-    </video>`;
+    return `<button class="filmStart" data-layout="${layout}" aria-label="${tr('Play video','播放视频')} · ${title}">
+      <img src="${base+layout}-cover.jpg" alt="">${playIcon}</button>`;
   }
-  function artwork([type,alt],large=false,play=false){
-    if(type==='film')return filmArtwork(alt,large,play);
+  function playFilm(container,title){
+    const layout=matchMedia('(orientation: portrait)').matches?'mobile':'wide';
+    const base=root+current+'-',film=base+layout,src=film+'.mp4';
+    // Reuse the actual media element, including any in-flight range request.
+    // The local preview layouts and direct app links can start without a buffer.
+    const pool=typeof previewVideos==='undefined'?null:previewVideos;
+    let video=pool?.get(src);
+    pool?.delete(src);
+    if(!video||video.error){
+      video=document.createElement('video');
+      video.src=src;
+    }
+    video.controls=true;
+    video.playsInline=true;
+    video.dataset.layout=layout;
+    video.setAttribute('aria-label',apps[current].name+' · '+title);
+    if(video.readyState<2)video.poster=film+'-cover.jpg';
+    video.innerHTML=`
+      <track kind="subtitles" srclang="en" label="English" src="${base}en.vtt" ${tr('default','')}>
+      <track kind="captions" srclang="zh" label="中文" src="${base}zh.vtt">`;
+    container.append(video);
+    // Keep native controls available if playback is interrupted or blocked.
+    video.play().catch(()=>{});
+  }
+  function artwork([type,alt],large=false){
+    if(type==='film')return filmArtwork(alt,large);
+    const img=(name,label='')=>{
+      const source=large||!previewObserver?'src':'data-src';
+      return `<img ${source}="${root+name}.png" alt="${label}" draggable="false" decoding="async">`;
+    };
     if(type==='top'||type==='rail'){
       return '<div class="edgeShot '+type+'">'+img(type,alt)+(type==='rail'?img('rail-on'):'')+'</div><div class="edgeCopy">'+(type==='top'?tr('Seven more<br>at a glance.','还有 7 项，<br>抬眼就知道。'):tr('A gentle<br>glow.','安静地，<br>亮一下。'))+'</div>';
     }
@@ -175,7 +249,7 @@ const showcase = (() => {
         </div>
         <dl class="appFacts">
           <div><dt>${tr('Download','安装包')}</dt><dd data-size>${data.size?tr('','仅 ')+data.size+' MB':'DMG'}</dd></div>
-          <div><dt>${id==='shot'?tr('Shortcuts','默认快捷键'):tr('Shortcut','默认快捷键')}</dt><dd>${data.key}</dd></div>
+          <div><dt>${id==='shot'?tr('Shortcuts','默认快捷键'):tr('Shortcut','默认快捷键')}</dt><dd>${app.shortcut}</dd></div>
           <div><dt>${tr('Requires','系统要求')}</dt><dd>macOS 14+</dd></div>
           <div><dt>${tr('Version','版本')}</dt><dd data-version>${data.version||link(releases[id]+'/releases/latest',tr('Latest','最新版'))}</dd></div>
         </dl>
@@ -209,7 +283,20 @@ const showcase = (() => {
     store.querySelector('.storeBody').scrollTop=0;
     arrows();
   }
+  // Load gallery screenshots as their cards enter the viewport.
+  // Observe cards rather than the images, whose geometry can depend on loading.
+  const previewObserver=window.IntersectionObserver&&new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting||!entry.target.isConnected)continue;
+      for(const image of entry.target.querySelectorAll('img[data-src]')){
+        image.src=image.dataset.src;
+        image.removeAttribute('data-src');
+      }
+      previewObserver.unobserve(entry.target);
+    }
+  });
   function renderGroup(index){
+    previewObserver?.disconnect();
     const {previews,groups}=catalog[current];
     items=index ? groups[index-1].slice(1).map(key=>previews.find(p=>p[0]===key)) : previews;
     store.querySelectorAll('[data-group]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
@@ -219,6 +306,9 @@ const showcase = (() => {
         <span class="previewLabel">${title} ${ic(key==='film'?'right':'full',14)}</span>
       </button>`).join('');
     gallery.scrollLeft=0;
+    if(previewObserver){
+      for(const card of gallery.querySelectorAll('[data-slide]'))previewObserver.observe(card);
+    }
     arrows();
   }
   function arrows(){
@@ -248,6 +338,7 @@ const showcase = (() => {
   function closeFromHistory(){
     if(!store.open)return;
     if(viewer.open)viewer.close();
+    previewObserver?.disconnect();
     store.close();
     store.classList.remove('maximized');
     store.replaceChildren();
@@ -279,7 +370,9 @@ const showcase = (() => {
     viewer.querySelector('p').textContent=caption;
     const stage=viewer.querySelector('.mediaStage');
     const tag=type==='film'?'div':'button';
-    stage.innerHTML=`<${tag} class="artwork art-${type}">${artwork(items[slide],true,play)}</${tag}>`;
+    const startFilm=type==='film'&&play;
+    stage.innerHTML=`<${tag} class="artwork art-${type}">${startFilm?'':artwork(items[slide],true)}</${tag}>`;
+    if(startFilm)playFilm(stage.firstElementChild,title);
     if(type!=='film'){
       const zoom=stage.firstElementChild;
       zoom.title=tr('Click to zoom. Click again to reset.','点击放大，再次点击还原');
@@ -310,5 +403,5 @@ const showcase = (() => {
     }
   };
   viewer.onclose=()=>{if(!viewer.open){stopVideo();viewer.replaceChildren()}};
-  return {addTip,openStore,closeFromHistory};
+  return {createProducts,addTip,openStore,closeFromHistory};
 })();

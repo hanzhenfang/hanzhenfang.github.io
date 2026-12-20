@@ -1,3 +1,33 @@
+/* Share header, demo, copy, discovery, actions and details tracks across both apps. */
+.products{display:grid;grid-template-columns:minmax(0,1fr)}
+.products .product{grid-area:1/1/7/2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;width:100%;max-width:535px;justify-self:center}
+.products .product[inert]{visibility:hidden}
+.products .sample{grid-template-columns:minmax(0,1fr)}
+#window .product .sample{background:linear-gradient(140deg,#d9e8fc,#f2e9fb);padding:16px}
+#window .product .appicon{width:54px}
+#window .product{padding:20px 25px}
+#window .product p{font-size:14px}
+#window .product small{font-size:12px}
+@media(min-width:651px) and (max-height:780px){
+ #window .product{padding:14px 22px}
+ #window .product .sample{padding:10px;margin:12px 0}
+ #window .product .actions{margin:12px 0 8px}
+ #window .product .appicon{width:46px}
+ #window .product .download{padding:9px 16px}
+}
+@media(max-width:650px){
+ #window .product{padding:16px}#window .sample{margin:12px 0}
+}
+@media(min-width:651px) and (max-height:700px){
+ #window .product{padding:10px 20px}
+ #window .product .sample{padding:6px;margin:9px 0}
+ #window .product .actions{margin:8px 0}
+ #window .product .tododemo{padding:10px 16px 8px}
+ #window .product .tasks{max-height:93px}
+ #window .product .tasks label{height:31px}
+ #window .product .landscape{height:135px}
+ #window .product .shotdemo{width:min(100%,245px)}
+}
 .discover{display:flex;align-items:center;gap:8px;margin:12px -5px 0;padding:9px 10px 9px 12px;border-radius:14px;background:#edf3ff}
 .discover span{flex:1;font-size:12.5px;line-height:1.55;color:#42516d;text-wrap:pretty}
 .discover button,.getApp a{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:20px;font-size:14px;font-weight:600;background:#fff;color:#1158cd;padding:7px 11px;white-space:nowrap}
