@@ -89,12 +89,7 @@
 .artwork:is(.art-compose,.art-horizontal,.art-markup){background:linear-gradient(130deg,#d2f6ec,#ade2ef)}
 .artwork:is(.art-settings-reminder,.art-settings-hotKey,.art-settings-expiry,.art-settings-data,.art-shortcut)>img{width:83%;height:auto;border-radius:4% / 6%;box-shadow:0 6px 16px #2c436721}
 .reel .art-film{container-type:inline-size;background:linear-gradient(125deg,#f0f6ff,#b6cffe)}
-[data-app=todo] .reel .art-film>img{inset:0;width:100%;height:100%;object-fit:cover}
-[data-app=shot] .art-film{background:linear-gradient(125deg,#e1faff,#a7e1d3)}
-[data-app=shot] .reel .art-film>img{width:55%;top:18%;right:3%;filter:drop-shadow(0 4px 8px #1839602e)}
-.filmTitle,.filmInfo{position:absolute;left:6%;color:#14223c}
-.filmTitle{top:26%;font-size:7.1cqw;font-weight:720;line-height:1.15;letter-spacing:-.3cqw}
-.filmInfo{top:9%;font-size:4cqw;font-weight:650;letter-spacing:.1cqw;color:#405477}
+.reel .art-film>img{inset:0;width:100%;height:100%;object-fit:cover}
 .playTime{position:absolute;bottom:8%;left:6%;padding:1cqw 3cqw;display:flex;align-items:center;gap:4px;background:#11192fd9;color:white;font-size:4.2cqw;font-weight:630;border-radius:20px}
 .previewLabel{display:flex;align-items:center;justify-content:space-between;color:#363f53;padding:10px 4px 3px;font-size:14px;font-weight:560}
 .previewLabel svg{color:#7d8699}
@@ -113,11 +108,13 @@
 #mediaViewer::backdrop{background:#161b2ad6;backdrop-filter:blur(12px)}
 .mediaBar small{min-width:42px;text-align:right;white-space:nowrap;font-size:12px}
 .mediaStage{min-height:0;background:#f7f8fb;overflow:auto;overscroll-behavior:contain;aspect-ratio:1.6;width:100%}
-.mediaStage:has(video){aspect-ratio:16/9}
 .mediaStage .artwork{width:100%;border-radius:0;text-align:left;aspect-ratio:inherit}
 .mediaStage button.artwork{cursor:zoom-in;scale:none;outline-offset:-3px}
 .mediaStage button.zoomed{width:200%;cursor:zoom-out}
-.mediaStage video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.mediaStage video,.filmStart,.filmStart img{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.filmStart{display:grid;place-items:center}
+.filmStart svg{position:relative;width:60px;height:60px;border-radius:50%;padding:17px;background:#11192fd9;color:white}
+.filmStart:hover svg{background:#1579ea}
 .mediaCaption{flex:none;gap:18px;padding:14px 18px;font-size:14px;color:#434c61}
 .mediaCaption p{text-align:center}
 @media(max-width:800px){
@@ -158,18 +155,24 @@
  .mediaStage{max-height:calc(96dvh - 150px)}
 }
 /* Size the player to the chosen film, reserving room for both navigation bars. */
-#mediaViewer:has(video[data-layout]){
+#mediaViewer:has([data-layout]){
  --ratio:calc(16 / 9);
  --controls:138px;
- width:min(1120px,96vw,calc((96dvh - var(--controls))*var(--ratio)));
- min-width:min(230px,96vw)
+ --bar:51px;
+ --film-width:min(1120px,96vw,calc((96dvh - var(--controls))*var(--ratio)));
+ width:max(min(225px,96vw),var(--film-width))
 }
-#mediaViewer:has(video[data-layout=mobile]){--ratio:calc(9 / 16)}
+#mediaViewer:has([data-layout=mobile]){--ratio:calc(9 / 16)}
+#mediaViewer:has([data-layout]) .mediaBar{gap:min(2%,14px);padding-inline:min(3%,16px)}
 @media(max-height:495px) and (orientation:landscape){
- #mediaViewer:has(video[data-layout]){--controls:98px}
+ #mediaViewer:has([data-layout]){--controls:98px;--bar:41px}
 }
-.mediaStage:has(video[data-layout]){aspect-ratio:var(--ratio);max-height:none;overflow:hidden}
-.mediaStage .art-film:has(video[data-layout]){height:100%}
+/* A portrait film may be narrower than its controls after a phone rotates. */
+.mediaStage:has([data-layout]){align-self:center;flex:none;width:var(--film-width);aspect-ratio:var(--ratio);max-height:none;overflow:hidden;container-type:inline-size}
+.mediaStage:has([data-layout]) .art-film{height:100%}
+.mediaStage:has([data-layout])+.mediaCaption{max-height:calc(var(--controls) - var(--bar));line-height:1.26;gap:8px;padding-inline:9px}
+/* Keep translated cues on one line above the logo and embedded dialogue. */
+video[data-layout=mobile]::cue{font-size:4.7cqw}
 @media(max-width:650px){.discover span{min-height:3.1em;display:flex;align-items:center}}
 @media(min-width:651px) and (max-width:770px){.discover span{font-size:12px}}
 body:has(#window[data-open="shot"]:not([hidden]),#window[data-open="todo"]:not([hidden])) .dock [data-label]::before{display:none}
@@ -178,7 +181,6 @@ body:has(#window[data-open="shot"]:not([hidden]),#window[data-open="todo"]:not([
 .storeBar button.language{width:auto;padding:0 10px;border-radius:8px;font-size:12px}
 html:lang(en) .previewLabel{gap:7px;line-height:1.3}
 html:lang(en) .previewLabel svg{flex:none}
-html:lang(en) .filmTitle{font-size:6.6cqw}
 @media(max-width:620px){
  .storeBar [data-expand]{display:none}
  html:lang(en) .appFacts dt{font-size:clamp(9px,2.7vw,11px)}

@@ -18,7 +18,7 @@ Serve the repository with `python3 -m http.server 49871 --bind 127.0.0.1` and op
 - `i18n.js` defaults to English and remembers the visitor’s language choice. Add `?lang=zh` or `?lang=en` to share a language-specific view.
 - `common.js` and `common.css` provide the demos, download links, and coffee dialog.
 - `showcase.js` and `showcase.css` provide the app details and media gallery. Keep the version numbers and disk image sizes in sync with the app releases.
-- `assets/tour/` contains app previews. Videos load on demand. The Just Todo preview selects `todo-wide.mp4` (1920 × 1080) for landscape windows and `todo-mobile.mp4` (1080 × 1920) for portrait windows. Resizing keeps playback in progress. Reopen the preview to select a new orientation. Both cuts share a 59.9-second Mandarin soundtrack, Chinese captions and optional English subtitles.
+- `assets/tour/` contains app previews. Videos load on demand. Both Just Shot (59.6 seconds) and Just Todo (59.9 seconds) use a landscape film (`*-wide.mp4`, 1920 × 1080) and a portrait film (`*-mobile.mp4`, 1080 × 1920). The player chooses one when you press play. Resizing or rotating keeps playback in progress. Reopen the preview to select a new orientation. Both films have Mandarin audio, Chinese captions in the picture and selectable Chinese and English WebVTT tracks. The English site enables English subtitles by default.
 
 ### Deployment
 

@@ -39,9 +39,9 @@ const showcase = (() => {
       version: '1.0.2', size: '1.79', key: '⌃ ⌥ S',
       subtitle: tr('Capture, annotate, pin, and combine screenshots.','截图、标注、贴图和拼图，一次完成'),
       tip: tr('What else can Just Shot do?','你可能好奇，Just Shot 除了截图，还能做什么？'),
-      intro: tr('A teammate asks why a request took so long. Capture the spike, pin it next to the log, then combine the two images to share what you found. Everything happens on your Mac.','同事问起一次请求为什么变慢了。截下图表，标出峰值，贴在旁边对照日志，最后把两张图拼好发出去。整个过程都在 Mac 上完成。'),
+      intro: tr('The login page looks a little off. Capture the mockup and the build, combine the two shots, and point to the difference. Your teammate can pin the comparison beside their code while they make the fix.','“登录页好像有点歪。”把设计稿和测试页连着截下来，拼在一起，画个箭头。同事把这张图贴在代码旁边，边改边对照。'),
       previews: [
-        ['film',tr('From spike to screenshot','从图表到排查报告'),tr('Mark the spike, compare three pinned images, then combine the chart and the request log.','标出请求峰值，把三张图贴在一起对照，再把图表和日志拼成一张图。')],
+        ['film',tr('Now it looks right.','这回顺眼了。'),tr('Can you spot the four-pixel difference?','两张截图一拼，小眼睛低了 4 像素。你看出来了吗？')],
         ['pins',tr('Pin three shots side by side','把三张图贴在屏幕顶部'),tr('Press A after each selection and drag each image to the top of the screen. The chart, log, and timing breakdown stay visible as you switch apps.','每次框选后按 A，把贴图拖到屏幕顶部。并排对照图表、日志和耗时明细，切换应用也能看到。')],
         ['markup',tr('Mark up the whole image','拼好后，在整图上标注'),tr('Combine at least two shots and press T. Draw a box around the 372 ms request and add an arrow. Press Esc to return to the layout.','拼好两张或更多图片后按 T。用红框圈出 372 ms 的请求，再画箭头。按 Esc 回到排版。')],
         ['select',tr('Select an area, then a tool','先选区域，再选工具'),tr('Press ⌃⌥S and drag to select an area. Keys 1 through 4 switch between rectangle, arrow, pixelation, and text.','按 ⌃⌥S 框选区域，按 1、2、3、4 切换矩形、箭头、马赛克和文字工具。')],
@@ -100,24 +100,27 @@ const showcase = (() => {
   function img(name,alt=''){
     return '<img src="'+root+name+'.png" alt="'+alt+'" draggable="false" loading="lazy" decoding="async">';
   }
-  function filmArtwork(title,large){
-    const todo=current==='todo';
+  const playIcon='<svg viewBox="0 0 14 14" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M3 1L13 7 3 13Z"/></svg>';
+  function filmArtwork(title,large,play){
+    const base=root+current+'-';
     if(!large){
-      const play=`<span class="playTime"><svg viewBox="0 0 14 14" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M3 1L13 7 3 13Z"/></svg> ${todo?'1:00':'0:24'}</span>`;
-      if(todo)return `<img src="${root}todo-wide-cover.jpg" alt="" draggable="false">${play}`;
-      return img('compose')+`<span class="filmTitle">${tr('Piece it<br>together.','把线索，<br>拼在一起。')}</span>${play}<span class="filmInfo">4K · 60 fps</span>`;
+      const time=current==='shot'?'0:59.6 · 1080p · 60 fps':'1:00';
+      return `<img src="${base}wide-cover.jpg" alt="" draggable="false"><span class="playTime">${playIcon} ${time}</span>`;
     }
-    // Choose once per opening so rotating the device won't restart the video.
+    // Pick a source on play. Resizing the open player never replaces that source.
     const layout=matchMedia('(orientation: portrait)').matches?'mobile':'wide';
-    const film=root+(todo?'todo-'+layout:tr('shot-en','shot'));
-    const tracks=todo?`
-      <track kind="subtitles" srclang="en" label="English" src="${root}todo-en.vtt" ${tr('default','')}>
-      <track kind="captions" srclang="zh" label="中文" src="${root}todo-zh.vtt">`:'';
+    const film=base+layout;
+    // Browsing back to the film with the gallery arrows must not start a download.
+    if(!play)return `<button class="filmStart" data-layout="${layout}" aria-label="${tr('Play video','播放视频')} · ${title}">
+      <img src="${film}-cover.jpg" alt="">${playIcon}</button>`;
     return `<video controls autoplay playsinline preload="metadata" aria-label="${apps[current].name} · ${title}"
-      ${todo?`data-layout="${layout}"`:''} poster="${film}-cover.jpg" src="${film}.mp4">${tracks}</video>`;
+      data-layout="${layout}" poster="${film}-cover.jpg" src="${film}.mp4">
+      <track kind="subtitles" srclang="en" label="English" src="${base}en.vtt" ${tr('default','')}>
+      <track kind="captions" srclang="zh" label="中文" src="${base}zh.vtt">
+    </video>`;
   }
-  function artwork([type,alt],large=false){
-    if(type==='film')return filmArtwork(alt,large);
+  function artwork([type,alt],large=false,play=false){
+    if(type==='film')return filmArtwork(alt,large,play);
     if(type==='top'||type==='rail'){
       return '<div class="edgeShot '+type+'">'+img(type,alt)+(type==='rail'?img('rail-on'):'')+'</div><div class="edgeCopy">'+(type==='top'?tr('Seven more<br>at a glance.','还有 7 项，<br>抬眼就知道。'):tr('A gentle<br>glow.','安静地，<br>亮一下。'))+'</div>';
     }
@@ -174,8 +177,8 @@ const showcase = (() => {
     gallery.onscroll=arrows;
     renderGroup(0);
     if(!store.open)store.showModal();
-    // Keep a manually opened app shareable without triggering hashchange again.
-    if(location.hash!=='#'+id)history.replaceState(history.state,'','#'+id);
+    // Only manual opens add a history entry. Shared links already have this hash.
+    if(location.hash!=='#'+id)history.pushState({detail:id},'','#'+id);
     store.querySelector('.storeBody').scrollTop=0;
     arrows();
   }
@@ -201,11 +204,11 @@ const showcase = (() => {
   observe.observe(store);
   store.onclick=e=>{
     const button=e.target.closest('button');
-    if(e.target===store||button?.hasAttribute('data-close')){store.close();return}
+    if(e.target===store||button?.hasAttribute('data-close')){dismissStore();return}
     if(!button)return;
     const {slide:idx,move,expand,group}=button.dataset;
     if(group!==undefined)renderGroup(Number(group));
-    if(idx!==undefined)showSlide(Number(idx));
+    if(idx!==undefined)showSlide(Number(idx),true);
     if(move)gallery.scrollBy({left:Number(move)*(gallery.children[1].offsetLeft-gallery.children[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     if(expand!==undefined){
       const on=store.classList.toggle('maximized');
@@ -213,18 +216,27 @@ const showcase = (() => {
       button.setAttribute('aria-label',on?tr('Restore window','还原详情窗口'):tr('Expand window','放大详情窗口'));
     }
   };
-  store.onclose=()=>{
-    if(store.open)return;
+  // A dialog's close event can run after a rapid Back → Forward.
+  // Only an explicit dismissal may change the URL, never a history traversal.
+  function closeFromHistory(){
+    if(!store.open)return;
     if(viewer.open)viewer.close();
+    store.close();
     store.classList.remove('maximized');
     store.replaceChildren();
-    if(location.hash==='#'+current)history.replaceState(history.state,'',location.pathname+location.search);
-  };
+  }
+  function dismissStore(){
+    closeFromHistory();
+    if(location.hash!=='#'+current)return;
+    if(history.state?.detail===current)history.back();
+    else history.replaceState(history.state,'',location.pathname+location.search);
+  }
+  store.oncancel=e=>{e.preventDefault();dismissStore()};
   function stopVideo(){
     const video=viewer.querySelector('video');
     if(video){video.pause();video.removeAttribute('src');video.load()}
   }
-  function showSlide(index){
+  function showSlide(index,play=false){
     slide=(index+items.length)%items.length;
     const [type,title,caption]=items[slide];
     stopVideo();
@@ -239,7 +251,7 @@ const showcase = (() => {
     viewer.querySelector('p').textContent=caption;
     const stage=viewer.querySelector('.mediaStage');
     const tag=type==='film'?'div':'button';
-    stage.innerHTML=`<${tag} class="artwork art-${type}">${artwork(items[slide],true)}</${tag}>`;
+    stage.innerHTML=`<${tag} class="artwork art-${type}">${artwork(items[slide],true,play)}</${tag}>`;
     if(type!=='film'){
       const zoom=stage.firstElementChild;
       zoom.title=tr('Click to zoom. Click again to reset.','点击放大，再次点击还原');
@@ -260,6 +272,7 @@ const showcase = (() => {
   viewer.onclick=e=>{
     const b=e.target.closest('button');
     if(e.target===viewer||b?.hasAttribute('data-close'))viewer.close();
+    if(b?.classList.contains('filmStart'))showSlide(slide,true);
     if(b?.dataset.step)showSlide(slide+Number(b.dataset.step));
   };
   viewer.onkeydown=e=>{
@@ -268,6 +281,6 @@ const showcase = (() => {
       e.preventDefault();showSlide(slide+(e.key==='ArrowLeft'?-1:1));
     }
   };
-  viewer.onclose=()=>{stopVideo();viewer.replaceChildren()};
-  return {addTip,openStore};
+  viewer.onclose=()=>{if(!viewer.open){stopVideo();viewer.replaceChildren()}};
+  return {addTip,openStore,closeFromHistory};
 })();
