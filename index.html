@@ -270,8 +270,8 @@ function load(url){
  if(resources.has(url))return resources.get(url);
  const css=url.endsWith('.css');
  const el=document.createElement(css?'link':'script');
- if(css){el.rel='stylesheet';el.href=url+'?v=home4'}
- else{el.src=url+'?v=home4'}
+ if(css){el.rel='stylesheet';el.href=url+'?v=shot121'}
+ else{el.src=url+'?v=shot121'}
  const ready=new Promise((resolve,reject)=>{
   el.onload=resolve;
   el.onerror=()=>{resources.delete(url);el.remove();reject(new Error(url))};

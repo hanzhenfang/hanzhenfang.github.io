@@ -35,7 +35,7 @@ const showcase = (() => {
       privacy:tr('Your tasks stay on your Mac. Export a JSON backup from Settings whenever you like.','待办保存在你的 Mac 上，可在设置中导出 JSON 备份。')
     },
     shot: {
-      version: '1.2.0', size: '2.34',
+      version: '1.2.1', size: '2.37',
       subtitle: tr('Annotate screenshots and record a demo as a GIF or MP4.','截图画重点，把操作录成 GIF 或 MP4。'),
       tip: tr('How do I record a GIF with Just Shot?','怎么用 Just Shot 把操作录成 GIF？'),
       intro: tr('A button jumps when you hover over it. Press ⌃⌥R and drag around the button. Start recording, listen for the three-second countdown, then move the pointer. Pause while you reload the page and resume to show it again.','“鼠标一移上去，按钮就跳了一下。”按 ⌃⌥R 框住按钮，点击「开始录制」。听完 3 秒倒计时提示音，再把鼠标移过去。想再演示一次，先暂停，刷新页面后继续录制。'),
