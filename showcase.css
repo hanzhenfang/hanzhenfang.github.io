@@ -30,8 +30,7 @@
 }
 .discover{display:flex;align-items:center;gap:8px;margin:12px -5px 0;padding:9px 10px 9px 12px;border-radius:14px;background:#edf3ff}
 .discover span{flex:1;font-size:12.5px;line-height:1.55;color:#42516d;text-wrap:pretty}
-.discover button,.getApp a{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:20px;font-size:14px;font-weight:600;background:#fff;color:#1158cd;padding:7px 11px;white-space:nowrap}
-.discover button:hover{background:#d6e5ff}
+.discover button,.getApp a{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:20px;font-size:14px;font-weight:600;background-color:#fff;color:#1158cd;padding:7px 11px;white-space:nowrap}
 #window .daySwitch{display:flex;gap:4px;align-items:center}
 .daySwitch button{padding:3px 9px;border-radius:8px;font-size:14px;color:#686e7d;font-weight:600}
 .daySwitch [aria-pressed=true]{color:white;background:#087cfb}
@@ -67,7 +66,6 @@
 .storeBar,.mediaBar{flex:none;gap:14px;padding:10px 16px;border-bottom:1px solid #1c233714;background:#fafafc;color:#555969;font-size:13px}
 .storeBar strong,.mediaBar strong{font-weight:600}
 .storeBar button,.sectionTitle button,.mediaBar button,.mediaCaption button{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:50%;color:#323b4d;background:#eaecf1}
-.storeBar button:hover,.sectionTitle button:hover,.mediaBar button:hover,.mediaCaption button:hover{background:#dce7fe;color:#105bc2}
 .storeBody{width:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px max(34px,calc((100% - 1020px)/2)) 36px}
 .storeHeader{gap:18px}
 .storeHeader .appicon{width:108px;margin:-4px 0 -4px -10px;filter:drop-shadow(0 3px 3px #16224112)}
@@ -75,9 +73,9 @@
 .appTitle h2{font-size:32px;line-height:1.12;letter-spacing:-1.45px}
 .appTitle p{text-wrap:balance;margin:4px 0 5px;color:#636879;font-size:15px}
 .appTitle a,.appInstall a{display:inline-flex;align-items:center;gap:3px;font-size:14px;color:#0762d6;font-weight:550}
-.appTitle a:hover,.appInstall a:hover{text-decoration:underline}
+.appFacts a{color:#0762d6}
 .getApp{display:grid;justify-items:center;gap:6px}
-.getApp a{background:#0674ef;color:#fff;padding:10px 21px;gap:7px}
+.getApp a{background-color:#0674ef;color:#fff;padding:10px 21px;gap:7px}
 .getApp span{font-size:11px;color:#717687}
 .appFacts{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 0;padding:13px 0;text-align:center;border-block:1px solid #e8e9ee}
 .appFacts>div+div{border-left:1px solid #e8e9ee}
@@ -91,6 +89,17 @@
 .filters button{border-radius:8px;width:auto;padding:0 12px;font-size:13px;color:#565e71;background:transparent}
 .filters button[aria-pressed=true]{background:#fff;color:#165fce;box-shadow:0 1px 4px #0f172a24;font-weight:600}
 .sectionTitle button:disabled{opacity:.42;pointer-events:none}
+@media(hover:hover){
+ :is(.storeBar,.mediaBar,.mediaCaption) button:enabled:hover,.sectionTitle :where([data-move]):enabled:hover{
+  background-color:#dce7fe;color:#105bc2;box-shadow:0 2px 5px #142b5426;transform:var(--lift)
+ }
+ :is(.filters,.daySwitch) button:hover{background-color:#e0ecff;color:#105bc2}
+ .filters [aria-pressed=true]:hover{background-color:white;box-shadow:0 1px 4px #0f172a24,inset 0 0 0 1px #1462df40}
+ .daySwitch [aria-pressed=true]:hover{background-color:#0065dd;color:#fff}
+}
+:is(.storeBar,.mediaBar,.mediaCaption,.sectionTitle,.daySwitch) button:enabled:active{
+ background-color:#c3d8fc;color:#06459c;transform:var(--press);box-shadow:inset 0 1px 3px #003d9226
+}
 .reel{display:flex;gap:15px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
 .reel button{flex:0 0 calc((100% - 30px)/3);min-width:0;text-align:left;scroll-snap-align:start;touch-action:manipulation;border-radius:14px}
@@ -124,9 +133,18 @@
 .playTime{position:absolute;bottom:8%;left:6%;padding:1cqw 3cqw;display:flex;align-items:center;gap:4px;background:#11192fd9;color:white;font-size:4.2cqw;font-weight:630;border-radius:20px}
 .previewLabel{display:flex;align-items:center;justify-content:space-between;color:#363f53;padding:10px 4px 3px;font-size:14px;font-weight:560}
 .previewLabel svg{color:#7d8699}
-.reel button:hover .previewLabel,.reel button:hover svg{color:#066ee6}
-.reel button:hover .playTime svg{color:white}
-.reel button:hover .playTime{background:#1579ea}
+/* Highlight inside the frame to preserve scroll snapping and zoom coordinates. */
+.reel .artwork::after,.mediaStage button.artwork::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;transition:box-shadow .16s
+}
+.previewLabel,.previewLabel svg,.playTime,.filmStart svg{transition:var(--feedback)}
+@media(hover:hover){
+ .reel button:hover :is(.previewLabel,.previewLabel svg){color:#0661d8}
+ .reel button:hover .playTime,.filmStart:hover svg{background-color:#0661d8;transform:var(--lift)}
+ .reel button:hover .artwork::after,.mediaStage button.artwork:hover::after{box-shadow:inset 0 0 0 2px #1475e980}
+}
+.reel button:active .artwork::after,.mediaStage button.artwork:active::after{box-shadow:inset 0 0 0 3px #0063d8;background-color:#003d9214}
+.filmStart:active svg{background-color:#004fab;transform:var(--press)}
 .appInfo,.appInstall{border-top:1px solid #e6e8ed;padding-top:21px;margin-top:22px}
 .appInfo>p,.appInstall p{font-size:15px;line-height:1.77;margin:9px 0 0;color:#3e4452}
 .featureList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px;margin:22px 0}
@@ -145,7 +163,6 @@
 .mediaStage video,.filmStart,.filmStart img{position:absolute;inset:0;width:100%;height:100%;background:#000}
 .filmStart{display:grid;place-items:center}
 .filmStart svg{position:relative;width:60px;height:60px;border-radius:50%;padding:17px;background:#11192fd9;color:white}
-.filmStart:hover svg{background:#1579ea}
 .mediaCaption{flex:none;gap:18px;padding:14px 18px;font-size:14px;color:#434c61}
 .mediaCaption button:disabled{visibility:hidden}
 .mediaCaption p{text-align:center}
@@ -208,7 +225,6 @@
 video[data-layout=mobile]::cue{font-size:4.7cqw}
 @media(max-width:650px){.discover span{min-height:3.1em;display:flex;align-items:center}}
 @media(min-width:651px) and (max-width:770px){.discover span{font-size:12px}}
-body:has(#window[data-open="shot"]:not([hidden]),#window[data-open="todo"]:not([hidden])) .dock [data-label]::before{display:none}
 
 .storeBar strong{flex:1}
 .storeBar button.language{width:auto;padding:0 10px;border-radius:8px;font-size:12px}

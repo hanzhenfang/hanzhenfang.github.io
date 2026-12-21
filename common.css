@@ -8,11 +8,8 @@ a{text-decoration:none}
 button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #347ef1;outline-offset:3px}
 button svg,a svg{flex:none}
 h1,h2,h3,p{margin:0}img{display:block;max-width:100%}
-button:active{scale:.98}
 .handle,.coffeeBtn,.download,.actions a{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;white-space:nowrap}
-.handle:hover,.profile p a:hover,.actions a:not(.download):hover{text-decoration:underline;text-underline-offset:4px}
-.coffeeBtn,.download{font-size:14px;border-radius:999px;padding:12px 19px;background:var(--ink);color:white;transition:transform .2s,box-shadow .2s}
-.coffeeBtn:hover,.download:hover{transform:translateY(-2px);box-shadow:0 6px 12px #22160418}
+.coffeeBtn,.download{font-size:14px;border-radius:999px;padding:12px 19px;background:var(--ink);color:white}
 body:has(dialog[open]){overflow:hidden}
 dialog{background:transparent;color:#202124;border:0;padding:0;width:min(450px,94vw);max-width:100%;max-height:92dvh;border-radius:24px;box-shadow:0 26px 90px #07091438}
 dialog[open]{animation:open .24s ease-out}
@@ -20,7 +17,10 @@ dialog[open]{animation:open .24s ease-out}
 dialog::backdrop{background:#12162165;backdrop-filter:blur(8px)}
 .sheet{position:relative;background:var(--card);border-radius:24px;overflow:hidden}
 .closeModal{display:grid;place-items:center;position:absolute;z-index:5;right:14px;top:14px;width:32px;height:32px;background:#8882;border-radius:100%}
-.closeModal:hover{background:#8884}
+@media(hover:hover){
+ .closeModal:hover{color:#105bc2;background-color:#dce7fe;box-shadow:0 2px 5px #142b5426;transform:var(--lift)}
+}
+.closeModal:active{background-color:#c3d8fc;transform:var(--press)}
 .receipt,.profile,.product{padding:32px}
 .receipt,.profile{text-align:center}
 .mug{width:120px;margin:0 auto 15px}
@@ -75,21 +75,37 @@ dialog:has(.receipt){width:min(544px,96vw)}
 .tododemo header{display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:700}
 .tododemo header small{font-size:12px;color:#666c77;background:#f4f4f5;padding:3px 8px;border-radius:10px;font-weight:560}
 .tasks{max-height:120px;overflow:auto;margin:6px -5px 0;padding:0 5px}
-.tasks label,.tododemo form{display:flex;align-items:center;gap:10px;height:40px;cursor:pointer;position:relative}
-.tasks label{border-bottom:1px solid #aeb8c433;font-size:14px}
+.tasks label,.tododemo form{display:flex;align-items:center;gap:10px;height:40px;position:relative}
+.tasks label{border-bottom:1px solid #aeb8c433;font-size:14px;cursor:pointer;transition:background-color .16s}
+.tasks i{transition:var(--feedback),border-color .16s}
 .tasks label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tasks i{width:18px;height:18px;border:1.5px solid #767b86;border-radius:50%;color:transparent;display:grid;place-items:center;flex:none}
 .tasks input{position:absolute;opacity:0;width:1px;height:1px}
 .tasks input:focus-visible+i{outline:2px solid #317eef;outline-offset:2px}
 .tasks input:checked+i{color:white;background:#202632;border-color:#202632}
 .tasks input:checked~span{color:#8b8e94;text-decoration:line-through}
-.tododemo form{height:34px;padding-top:6px}
+.tododemo form{height:34px;padding-top:6px;transition:box-shadow .16s}
+@media(hover:hover){
+ .tasks label:hover{background-color:#f1f6ff}
+ .tasks label:hover i{border-color:#1069e5;box-shadow:0 0 0 3px #096bde1c}
+ .tasks label:hover input:checked+i{background-color:#1069e5}
+ .tododemo form:hover{box-shadow:0 1px 0 #1462df50}
+ .tododemo form button:hover{color:#fff;background-color:#1462df;transform:var(--lift)}
+}
+.tasks label:active{background-color:#e0ecff}
+.tasks label:active i{transform:var(--press)}
+.tododemo form:focus-within{box-shadow:0 2px 0 #1462df}
+.tododemo form button:active{color:white;background-color:#004eaf;transform:var(--press)}
 .tododemo input:not([type=checkbox]){min-width:0;flex:1;background:none;border:0;outline:none;padding:0;font-size:14px}
-.tododemo form button{display:grid;place-items:center;color:#646670}
+.tododemo form button{display:grid;place-items:center;color:#646670;border-radius:50%;width:24px;height:24px;margin-inline:-3px}
 .shotdemo{background:#24252c}
 .landscape{position:relative;overflow:hidden;height:178px;background:url("assets/lake.svg") center/100% 100%}
 .selection{position:absolute;left:20%;top:17%;width:58%;height:59%;box-shadow:0 0 0 500px #18254c54;outline:1.5px solid white;cursor:grab;touch-action:none}
-.selection:active{cursor:grabbing}
+.shotdemo:not(.pinned) .selection{transition:box-shadow .16s,outline-color .16s}
+@media(hover:hover){
+ .shotdemo:not(.pinned) .selection:hover{box-shadow:0 0 0 500px #18254c66,inset 0 0 0 2px #ffffff66}
+}
+.shotdemo:not(.pinned) .selection:active{cursor:grabbing;outline-color:#99d5ff;box-shadow:0 0 0 500px #18254c80}
 .selection i{width:8px;height:8px;background:white;border-radius:50%;position:absolute;margin:-4px;box-shadow:0 0 0 1px #0001}
 .selection i:nth-child(2){right:0}.selection i:nth-child(3){bottom:0}.selection i:nth-child(4){right:0;bottom:0}
 .marked span{position:absolute;top:18%;left:18%;width:62%;height:56%;border:3px solid #fb3924;border-radius:50%;transform:rotate(-12deg)}
@@ -97,7 +113,12 @@ dialog:has(.receipt){width:min(544px,96vw)}
 .shottools{padding:6px 12px;justify-content:flex-end;color:#fff;font-size:12px;height:41px}
 .shottools>span{margin-right:auto;opacity:.82}
 .shottools button{height:28px;min-width:30px;justify-content:center;border-radius:7px;padding:4px 7px}
-.shottools button:hover,.shottools button[aria-pressed=true]{background:#ffffff33}
+.shottools button[aria-pressed=true]{background-color:#ffffff33}
+@media(hover:hover){
+ .shottools button:hover{background-color:#ffffff24;box-shadow:inset 0 0 0 1px #ffffff26}
+ .shottools button[aria-pressed=true]:hover{background-color:#ffffff4d}
+}
+.shottools button:enabled:active{background-color:#ffffff59;transform:var(--press)}
 .shottools b{font-weight:550}
 .annotate i{width:17px;height:12px;border:2px solid #ff6547;border-radius:50%;transform:rotate(-25deg)}
 .pinned .landscape{background:#e2e8fa}
@@ -109,7 +130,6 @@ dialog:has(.receipt){width:min(544px,96vw)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 .language{font-size:13px;font-weight:600;white-space:nowrap}
-.language:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:435px){
  html:lang(en) .product .actions{flex-wrap:wrap;gap:8px 12px}
  html:lang(en) .product .actions a{font-size:12px;gap:5px}
