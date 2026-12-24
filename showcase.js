@@ -35,7 +35,7 @@ const showcase = (() => {
       privacy:tr('Your tasks stay on your Mac. Export a JSON backup from Settings whenever you like.','待办保存在你的 Mac 上，可在设置中导出 JSON 备份。')
     },
     shot: {
-      version: '1.2.1', size: '2.37',
+      version: '1.2.2', size: '2.37',
       subtitle: tr('Annotate screenshots and record a demo as a GIF or MP4.','截图画重点，把操作录成 GIF 或 MP4。'),
       tip: tr('How do I record a GIF with Just Shot?','怎么用 Just Shot 把操作录成 GIF？'),
       intro: tr('A button jumps when you hover over it. Press ⌃⌥R and drag around the button. Start recording, listen for the three-second countdown, then move the pointer. Pause while you reload the page and resume to show it again.','“鼠标一移上去，按钮就跳了一下。”按 ⌃⌥R 框住按钮，点击「开始录制」。听完 3 秒倒计时提示音，再把鼠标移过去。想再演示一次，先暂停，刷新页面后继续录制。'),
@@ -66,7 +66,7 @@ const showcase = (() => {
         ['record',tr('Take a screenshot while recording','录制时也能截图'),tr('Use ⌃⌥S to capture and annotate an area, or take a full-screen screenshot. To keep the markup steps out of your demo, pause the recording first.','录制中按 ⌃⌥S 就能框选、标注，也可以直接截取全屏。想跳过标注过程，先暂停录制即可。')],
         ['check',tr('Preview before sharing','先看回放，再决定怎么发'),tr('Stop to watch the loop. Choose GIF or MP4, adjust resolution, quality and frame rate, and check the estimated file size. Copy to the clipboard, save to a folder, or do both.','结束后循环预览，选 GIF 或 MP4，调整分辨率、画质和帧率，查看预计文件大小。可以复制到剪贴板、保存到文件夹，也可以同时勾选两项。')],
         ['key',tr('Copy with Return','框选后直接按回车'),tr('Press ⌃⌥S, drag to select, and press Return. Paste into a conversation with ⌘V.','按 ⌃⌥S 截图，按回车复制选区。在聊天窗口按 ⌘V 就能发给同事。')],
-        ['pin',tr('Keep references in sight','把几张图贴在屏幕顶部'),tr('Press A to pin a shot, then drag it to the top edge. Keep up to five pins, scroll to zoom, or right-click to adjust opacity.','按 A 置顶，拖到屏幕上沿并排对照，最多保留五张。滚轮缩放，右键调透明度。')],
+        ['pin',tr('Pin and copy in one step','原位贴图，同时复制'),tr('Press A to pin your selection at its original size and position. Press ⌘V in another app to paste it with your annotations. Keep up to five pins.','框选后按 A，截图会按原来的位置和大小置顶，同时复制到剪贴板。切换应用按 ⌘V，就能粘贴带标注的截图。最多保留五张贴图。')],
         ['layers',tr('Combine up to five shots','连截几张，拼成一张'),tr('Press ~ for another shot and Return to arrange them. Five shots line up automatically. Stack them or move them freely. Press R to retake one.','按 ~ 连截，按回车进入拼图。满五张时自动横排，也能改为竖排或自由摆放。选中一张按 R 就能单独重截。')],
         ['pen',tr('Draw across images','在整张拼图上画重点'),tr('With two or more shots, press T to annotate the entire canvas. Draw an arrow from a spike to a log entry. Press Esc to return to the layout.','排好两张以上的图，按 T 进入整图标注。箭头可以跨图指向同一条请求，按 Esc 返回排版。')],
         ['glow',tr('Capture a scrolling page','长页面也能一次截完'),tr('Select an area, press S, and scroll. Press C to copy the long image or Return to annotate it.','框选后按 S，再滚动页面。按 C 复制长图，或按回车继续标注。')],
