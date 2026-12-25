@@ -136,3 +136,26 @@ dialog:has(.receipt){width:min(544px,96vw)}
  html:lang(en) .product .actions .download{padding:9px 11px}
  html:lang(en) .receipt h2{font-size:21px}
 }
+
+/* The presenter and audience share a drawing. Only the presenter has tools. */
+.markdemo{width:min(100%,340px);font:13px/1.35 var(--ui);border-radius:15px;overflow:hidden;background:white;color:#24324a;box-shadow:0 12px 30px #21366422,0 1px 5px #19264510;user-select:none;-webkit-user-select:none}
+.markHead,.markHead>div,.markActions,.markShared{display:flex;align-items:center}
+.markdemo [hidden]{display:none}
+.markHead{justify-content:space-between;gap:4px;padding:8px 11px 5px 15px}
+.markHead>div{background:#edf1f7;border-radius:9px;padding:3px}
+.markdemo button{font:600 12px/1.4 var(--ui);border-radius:7px;padding:5px 9px;white-space:nowrap;letter-spacing:-.15px}
+.markHead button{color:#576782}
+.markHead button[aria-pressed=true]{color:#1365d6;background:#fff;box-shadow:0 1px 3px #16254024}
+.markPaper{width:100%;display:block;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='4' fill='%23fa3a43' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 6 6,crosshair}
+.markPaper.viewOnly{cursor:default;touch-action:auto}
+.markdemo :focus-visible{outline-offset:-2px}
+.markActions,.markShared{height:42px;gap:4px;justify-content:center}
+.markActions{padding:5px 8px;background:#23252a;color:white}
+.markActions kbd{font:500 10px var(--ui);opacity:.8;margin-left:6px;border-radius:4px;padding:2px 4px;background:#ffffff20}
+.markActions [data-clear]{margin-left:auto}
+.markActions [data-mode]:before{display:inline-block;content:'';vertical-align:1px;width:7px;height:7px;margin-right:6px;border:1px solid #fff9;border-radius:100%}
+.markActions [data-mode=pen]:before{background:#ff444c}
+.markActions [data-mode=spot]:before{box-shadow:0 0 0 2px #cbd6ff42}
+.markActions button:hover,.markActions button[aria-pressed=true]{background:#4b505b}
+.markShared{font-size:12px;color:#516481;border-top:1px solid #edf1f7}
+@media(max-width:390px){.markdemo button{padding-inline:6px}.markHead{padding-inline:9px}.markActions kbd{display:none}}

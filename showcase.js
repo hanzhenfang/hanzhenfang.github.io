@@ -3,6 +3,7 @@ const showcase = (() => {
   const root = 'assets/tour/';
   const catalog = {
     todo: {
+      version: '1.5.0', size: '2.91',
       subtitle: tr('A quiet to-do list at the edge of your screen, so you can focus on the task at hand.','一张留在桌面边缘的“无声”Todo List，让你聚焦于你的事情。'),
       tip: tr('What makes Just Todo different?','你可能好奇，Just Todo 和别的待办工具有什么不同？'),
       intro: tr('Start with two lists, Today and Tomorrow. Jot down what matters, then tuck the list against the edge of your screen. No ads or project setup.','没有广告，也不用先建项目。打开清单，想想今天要做什么，哪些事明天再做。写完就把它推到屏幕边缘。'),
@@ -73,6 +74,30 @@ const showcase = (() => {
         ['key',tr('Set up Just Shot','按习惯调整工具'),tr('Switch between English and Simplified Chinese in Settings. Customize shortcuts and choose JPEG or PNG for saved screenshots.','在设置里切换简体中文或英语，自定义快捷键，选择将截图保存为 JPEG 或 PNG。')]
       ],
       privacy:tr('Grant Screen Recording permission in macOS before your first capture. Just Shot processes screenshots, annotations and recordings on your Mac. Recordings include the pointer and have no audio.','首次截图或录制前，请在 macOS 中授予录屏权限。截图、标注和录制都在本机处理。录制会保留鼠标指针，不录声音。')
+    },
+    mark: {
+      version: '0.1.0', size: '0.68',
+      subtitle: tr('Draw on your screen and share a presentation window with your annotations.','直接在屏幕上圈画，用独立的演示窗口分享标注。'),
+      tip: tr('Which window should I share in a meeting?','开会时，应该共享哪个窗口？'),
+      intro: tr('“See that peak just before 10:40?” Hold ⌃⌥D and circle it while you talk. Release the keys to click through to the next chart. The ink fades after about three seconds.','“看到 10:40 前的那个尖峰了吗？”按住 ⌃⌥D，边讲边把它圈出来。松手就能点开下一张图，临时笔迹约 3 秒后淡出。'),
+      previews: [
+        ['mark-presenter',tr('Presenter view','讲解者视角'),tr('Tap ⌃⌥D to bring up the toolbar. Circle the spike with D, point to it with 2, then press 4 to add the value.','轻按 ⌃⌥D 打开工具栏。用 D 圈出尖峰，按 2 画箭头，再按 4 标出 372 ms。')],
+        ['mark-audience',tr('Presentation window','演示窗口'),tr('This local preview shows the selected window, ink, committed text and laser. The presenter’s toolbar stays outside the output. Check the actual feed with a participant before your talk.','这是本机演示窗口的示例。所选窗口、笔迹、已提交的文字和激光点进入画面，工具栏留在本机。开会前请让另一端确认实际效果。')],
+        ['mark-spot',tr('Spotlight the spike','聚光看峰值'),tr('Press F while drawing. Move the pointer to guide attention and scroll to resize the spotlight.','标注时按 F 开启聚光，移动鼠标指向关键数据，滚动调整光圈大小。')],
+        ['mark-keys',tr('Left-hand shortcuts','左手快捷键'),tr('Change the three global shortcuts in Settings. The drawing keys stay close to your left hand so your right hand can stay on the mouse.','在设置里修改三组全局快捷键。绘图快捷键集中在键盘左侧，右手可以一直握住鼠标。')]
+      ],
+      groups: [
+        [tr('Drawing','标注'),'mark-presenter','mark-spot'],
+        [tr('Sharing','演示'),'mark-presenter','mark-audience'],
+        [tr('Keys','按键'),'mark-keys']
+      ],
+      highlights: [
+        ['pen',tr('Leave a note','把批注留下来'),tr('Tap ⌃⌥D to draw arrows, boxes and text. Press Return to show a text label in the presentation window. Esc cancels an edit.','轻按 ⌃⌥D，画箭头、矩形或输入文字。文字按回车后才进入演示画面，编辑时按 Esc 取消。')],
+        ['glow',tr('Guide attention','让大家看同一个位置'),tr('Hold ⌃⌥D for a laser pointer. When drawing, press F to dim the rest of the screen and scroll to adjust the spotlight.','按住 ⌃⌥D 显示激光点。标注时按 F 压暗周围区域，滚动鼠标可以调整光圈大小。')],
+        ['layers',tr('Share one window','只共享演示窗口'),tr('Choose 创建演示窗口 from the menu bar and pick the window you want to show. In the meeting app, share “Just Mark · 演示画面”. Try a stroke and check it with a participant.','从菜单栏选择「创建演示窗口」，选好要讲解的原窗口。在会议软件中共享「Just Mark · 演示画面」，开始后画一笔，请对方确认。')],
+        ['key',tr('Pause before switching','切换前先暂停'),tr('Press ⌃⌥F to pause the presentation output. Confirm when you are ready to resume. If you share your whole desktop, pause in the meeting app instead.','按 ⌃⌥F 暂停演示输出，准备好后手动确认恢复。共享整块屏幕时，请在会议软件里暂停共享。')]
+      ],
+      privacy:tr('The app interface is in Chinese. Try the practice board without permissions. Creating a presentation window needs Screen Recording access. Just Mark processes the selected window on your Mac without audio. Messages inside that window may be visible. Sharing your whole screen may also reveal other windows and notifications.','应用为中文界面。试画和直接标注无需录屏权限。创建演示窗口时需要录屏权限，Just Mark 在本机合成画面，不采集音频。所选窗口里的消息仍可能被看到。共享整块屏幕时，其他窗口和通知也可能被看到。')
     }
   };
   const symbols={
@@ -249,7 +274,8 @@ const showcase = (() => {
         <div class="storeHeader">
           ${appIcon(id)}
           <div class="appTitle"><h2 id="storeTitle">${app.name}</h2><p>${data.subtitle}</p>
-          <a href="${org}" ${external}>Just Do ${ic('arrow',12)}</a></div>
+          <a href="${org}" ${external}>Just Do ${ic('arrow',12)}</a>
+          ${id==='mark'?`<button data-try>${tr('Try drawing','在线试画')} ${ic('right',13)}</button>`:''}</div>
           <div class="getApp">${download(id,tr('Download DMG','下载 DMG'))}<span>${tr('Free for Mac','免费下载 · 适用于 Mac')}</span></div>
         </div>
         <dl class="appFacts">
@@ -276,6 +302,11 @@ const showcase = (() => {
           <p>${tr(`Open the DMG and drag ${app.name} to Applications. `,`打开 DMG，把 ${app.name} 拖入「应用程序」。`)}${data.privacy}</p>
           <p>${installNote(id)}</p>
           ${link(releases[id]+'/releases/latest',tr('Releases & checksums ','版本与校验值 ')+ic('arrow',14))}
+        </section>
+        <section class="appFamily"><h3>${tr('More from Just Do','Just Do 的其他工具')}</h3>
+          <div>${Object.keys(apps).filter(other=>other!==id).map(other=>
+            `<a href="#${other}">${appIcon(other)}<span><b>${apps[other].name}</b>${apps[other].desc}</span>${ic('right',16)}</a>`
+          ).join('')}</div>
         </section>
       </div>`;
     loadRelease(id,store.querySelector('.appFacts'));
@@ -328,6 +359,11 @@ const showcase = (() => {
     const button=e.target.closest('button');
     if(e.target===store||button?.hasAttribute('data-close')){dismissStore();return}
     if(!button)return;
+    if(button.hasAttribute('data-try')){
+      dismissStore();
+      document.querySelector('.product:not([inert]) .markPaper')?.focus({preventScroll:true});
+      return;
+    }
     const {slide:idx,move,expand,group}=button.dataset;
     if(group!==undefined)renderGroup(Number(group));
     if(idx!==undefined)showSlide(Number(idx),true);

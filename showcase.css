@@ -1,4 +1,4 @@
-/* Share header, demo, copy, discovery, actions and details tracks across both apps. */
+/* Share header, demo, copy, discovery, actions and details tracks across all apps. */
 .products{display:grid;grid-template-columns:minmax(0,1fr)}
 .products .product{grid-area:1/1/7/2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;width:100%;max-width:535px;justify-self:center}
 .products .product[inert]{visibility:hidden}
@@ -72,7 +72,9 @@
 .appTitle{flex:1}
 .appTitle h2{font-size:32px;line-height:1.12;letter-spacing:-1.45px}
 .appTitle p{text-wrap:balance;margin:4px 0 5px;color:#636879;font-size:15px}
-.appTitle a,.appInstall a{display:inline-flex;align-items:center;gap:3px;font-size:14px;color:#0762d6;font-weight:550}
+.appTitle [data-try]{margin-left:11px}
+.appTitle [data-try]:hover{text-decoration:underline}
+.appTitle a,.appTitle [data-try],.appInstall a{display:inline-flex;align-items:center;gap:3px;font-size:14px;color:#0762d6;font-weight:550}
 .appFacts a{color:#0762d6}
 .getApp{display:grid;justify-items:center;gap:6px}
 .getApp a{background-color:#0674ef;color:#fff;padding:10px 21px;gap:7px}
@@ -175,7 +177,7 @@
  .storeBody{padding:15px}.storeBar{padding:8px 11px}.storeBar [data-expand]{visibility:hidden}
  .storeHeader{display:grid;grid-template-columns:68px 1fr;gap:8px}
  .storeHeader .appicon{width:76px;margin:0 0 0 -7px;max-width:none}
- .appTitle h2{font-size:23px}.appTitle p{text-wrap:balance;margin:3px 0;font-size:12px}.appTitle a{font-size:12px}
+ .appTitle h2{font-size:23px}.appTitle p{text-wrap:balance;margin:3px 0;font-size:12px}.appTitle a,.appTitle [data-try]{font-size:12px}
  .getApp{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:4px}
  .getApp a{font-size:13px;padding:8px 15px}
  #appStore[data-app=shot] .appFacts{grid-template-columns:1fr 1.25fr 1fr .75fr}
@@ -256,4 +258,19 @@ html:lang(en) #window .products .tasks{max-height:112px}
 @media(max-width:360px){
  html:lang(en) .product .actions a svg{display:none}
  html:lang(en) .product .actions{gap:9px}
+}
+
+.artwork:is(.art-mark-presenter,.art-mark-audience,.art-mark-spot)>img:only-child{width:100%;height:100%}
+.appFamily{margin-top:22px;border-top:1px solid #e6e8ed;padding-top:21px}
+.appFamily>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:13px}
+.appFamily a{display:flex;align-items:center;gap:12px;padding:8px 15px 8px 8px;border-radius:14px;background:#f5f7fb}
+.appFamily a:hover{background:#edf3ff}
+.appFamily .appicon{width:52px}
+.appFamily span{flex:1;font-size:13px;color:#596679}
+.appFamily b{display:block;color:#182336;font-size:16px}
+.appFamily svg{color:#2568e8}
+@media(max-width:620px){
+ .appFamily>div{grid-template-columns:1fr;gap:9px}
+ .appFamily a{gap:9px}.appFamily .appicon{width:44px}
+ .appFamily span{font-size:12px}
 }
