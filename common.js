@@ -4,7 +4,7 @@ const releases={todo:org+'/Just-Todo-Releases',shot:org+'/Just-Shot-Releases',ma
 const apps={
  todo:{name:'Just Todo',desc:tr('One shortcut to jot it down.','一键唤出，记下眼前这件事。'),shortcut:'⌃ ⌥ T',info:tr('Press ⌃⌥T to add a task. Drag the list to the top or right edge to keep today’s tasks in sight.','按快捷键呼出悬浮清单，写完就回到原来的窗口。把面板拖到屏幕顶部或右侧，随时看一眼今天的待办。'),action:tr('Add','记下'),tags:[tr('Subtasks','子任务'),tr('Edge docking','贴边收起'),tr('Reminders','到期提醒')]},
  shot:{name:'Just Shot',desc:tr('Screenshots and recordings.','截图标注，录制操作。'),shortcut:'⌃⌥S / ⌃⌥R',info:tr('Press ⌃⌥S to capture and mark up a screenshot. Press ⌃⌥R to record an area, then preview and share it as a GIF or MP4.','按 ⌃⌥S 截图，框选后可以标注、贴图或拼图。按 ⌃⌥R 录制一段操作，循环预览后导出 GIF 或 MP4。'),action:tr('Select','框选'),tags:[tr('GIF & MP4','GIF 与 MP4'),tr('Scrolling capture','滚动长截图'),tr('Pin','贴图'),tr('Combine','拼图')]},
- mark:{name:'Just Mark',desc:tr('Draw on screen as you talk.','边讲边画，圈出重点。'),shortcut:'⌃⌥D',info:tr('Hold ⌃⌥D and drag to circle a detail. Let go to use your app again. Tap the shortcut for arrows, text and a spotlight.','按住 ⌃⌥D 拖动圈画，松开就能继续操作原窗口。轻按同一组键，添加箭头、文字或聚光。'),action:tr('Draw','圈画'),tags:[tr('Live drawing','实时标注'),tr('Spotlight','聚光'),tr('Presentation window','演示窗口')]}
+ mark:{name:'Just Mark',desc:tr('Annotate as you present.','开会时，边讲边标注。'),shortcut:'⌃⌥D',info:tr('Try S to frame the spike or D to highlight 372 ms. Switch to Audience to preview your annotations.','按 S 框出尖峰，按 D 划亮 372 ms。切换到「参会者」，预览演示画面。'),action:tr('Draw','圈画'),tags:[tr('Live drawing','实时标注'),tr('Highlighter','荧光笔'),tr('Presentation window','演示窗口')]}
 };
 const icons={
  git:'<path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.5 3.16-1.18 3.16-1.18.64 1.58.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.26 5.69.42.36.78 1.06.78 2.14v3.15c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/>',
@@ -55,7 +55,7 @@ function demoMark(){
     <button data-view="shared" aria-pressed="false">${tr('Audience','参会者')}</button>
    </div>
   </div>
-  <svg class="markPaper" viewBox="0 0 340 132" tabindex="0" role="group" aria-label="${tr('Draw on the chart. Press D for pen, F for spotlight, or Enter to circle the peak.','在图表上拖动圈画。D 切换画笔，F 聚光，回车圈出峰值。')}">
+  <div class="markChart"><svg class="markPaper" viewBox="0 0 340 132" tabindex="0" role="group" aria-label="${tr('A pencil, S rectangle, F spotlight, T text, D highlighter. Enter marks the peak.','A 铅笔，S 矩形，F 聚光，T 文字，D 荧光笔。回车框出峰值。')}">
    <path stroke="#e8ecf5" d="M16 33H324 M16 62H324 M16 91H324"/>
    <path fill="#e1edff" d="M16 96L32 80 46 84 57 77 73 89 92 79 105 85 120 70 134 77 149 65 173 81 191 70 203 71 215 54 223 27 231 63 244 77 259 83 274 74 298 89 312 77 324 81V102H16Z"/>
    <path fill="none" stroke="#2868ee" stroke-width="2.4" stroke-linejoin="round" d="M16 96L32 80 46 84 57 77 73 89 92 79 105 85 120 70 134 77 149 65 173 81 191 70 203 71 215 54 223 27 231 63 244 77 259 83 274 74 298 89 312 77 324 81"/>
@@ -65,80 +65,160 @@ function demoMark(){
    <g class="markLines" stroke="#f33841" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"></g>
    <path class="markShade" fill="#08132980" fill-rule="evenodd"/>
   </svg>
+  <input class="markDraft" hidden maxlength="16" placeholder="${tr('Enter to share','回车提交')}" aria-label="${tr('Private draft. Enter to share.','私有草稿，回车提交。')}"></div>
   <div class="markActions">
-   <button data-mode="pen" aria-pressed="true">${tr('Pen','画笔')}<kbd>D</kbd></button>
-   <button data-mode="spot" aria-pressed="false">${tr('Spotlight','聚光')}<kbd>F</kbd></button>
-   <button data-clear>${tr('Clear','清屏')}</button>
+   ${[
+    ['pen','A',tr('Pencil','铅笔'),'M3 17L3 21L7 21L21 7L17 3Z M14 6L18 10'],
+    ['rect','S',tr('Rectangle','矩形'),'M3 5H21V19H3Z'],
+    ['spot','F',tr('Spotlight','聚光'),'M4 12A8 8 0 1 1 20 12A8 8 0 1 1 4 12M12 2V6M12 18V22M2 12H6M18 12H22'],
+    ['text','T',tr('Text','文字'),'M5 8V4H19V8M12 4V20M9 20H15'],
+    ['highlighter','D',tr('Highlighter · press again to resize','荧光笔 · 再按调宽度'),'M6 13L16 3L21 8L11 18ZM8 15L4 19H9L11 17M3 22H20'],
+    ['undo','Z',tr('Undo','撤销'),'M9 4L3 10L9 16M3 10H15A5 5 0 0 1 15 20H13'],
+    ['clear','X',tr('Clear','清屏'),'M3 6H21M9 6V3H15V6M6 6L7 21H17L18 6M10 10V17M14 10V17']
+   ].map(([mode,key,title,path])=>`<button data-key="${key}" ${mode==='clear'||mode==='undo'?'data-'+mode:`data-mode="${mode}" aria-pressed="${mode==='pen'}"`} title="${title} (${key})" aria-label="${title} (${key})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg><kbd>${key}</kbd></button>`).join('')}
+   <div class="markWidths" hidden>${[8,16,24,36].map(n=>`<button aria-pressed="${n===16}" data-width="${n}">${n}</button>`).join('')}</div>
   </div>
-  <div class="markShared" hidden>${tr('Presentation window preview','演示窗口预览')}</div>
+  <div class="markShared" hidden>${tr('Presentation preview · No drafts or controls','演示预览 · 不显示草稿和工具栏')}</div>
  </div>`;
 }
 function initMark(el){
  el.dataset.init='1';
  const paper=el.querySelector('.markPaper'), lines=el.querySelector('.markLines');
  const shade=el.querySelector('.markShade'), controls=el.querySelector('.markActions');
- let drawing=null, mode='pen';
- function line(d){
-  const stroke=document.createElementNS('http://www.w3.org/2000/svg','path');
-  stroke.setAttribute('d',d);lines.append(stroke);
-  return stroke;
+ const draft=el.querySelector('.markDraft'), widths=el.querySelector('.markWidths');
+ let drawing=null, mode='pen', width=16, radius=44, center=[223,27], start;
+ const history=[],redo=[];
+ function save(){
+  history.push([...lines.children]);
+  if(history.length>60)history.shift();
+  redo.length=0;
  }
- function circle(){
-  line('M229 9 C203 4 192 32 207 43 C222 54 250 42 244 23 C242 15 232 9 216 12');
+ function restore(from,to){
+  if(!from.length)return;
+  to.push([...lines.children]);
+  lines.replaceChildren(...from.pop());
+ }
+ function shape(tag,attrs){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,val] of Object.entries(attrs))node.setAttribute(key,val);
+  lines.append(node);
+  return node;
+ }
+ function example(){
+  shape('path',{d:'M207 12H240V51H207Z'});
  }
  function light(x,y){
-  shade.setAttribute('d',`M0 0H340V132H0Z M${x-44} ${y}a44 44 0 1 0 88 0a44 44 0 1 0 -88 0Z`);
+  center=[x,y];
+  const arc=`a${radius} ${radius} 0 1 0 `;
+  shade.setAttribute('d',`M0 0H340V132H0Z M${x-radius} ${y}${arc}${2*radius} 0${arc}${-2*radius} 0Z`);
  }
  function select(tool){
-  mode=tool;drawing=null;
+  widths.hidden=!(tool==='highlighter'&&mode===tool&&widths.hidden);
+  mode=tool;
   el.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
-  if(mode==='spot')light(223,27);
+  paper.dataset.mode=mode;
+  if(mode==='spot')light(...center);
   else shade.removeAttribute('d');
  }
- function clear(){lines.replaceChildren();select('pen')}
  function coords(e){
   const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(paper.getScreenCTM().inverse());
   return [Math.round(p.x),Math.round(p.y)];
  }
+ function edit(x,y){
+  if(draft.hidden){
+   draft.style.left=Math.max(1,Math.min(49,x/3.4))+'%';
+   draft.style.top=Math.max(0,Math.min(69,(y-12)/1.32))+'%';
+  }
+  draft.hidden=false;
+  draft.focus();
+ }
+ draft.onblur=()=>draft.hidden=!draft.value.trim();
+ draft.onkeydown=e=>{
+  e.stopPropagation();
+  if(e.isComposing||!['Enter','Escape'].includes(e.key))return;
+  e.preventDefault();
+  if(e.key==='Enter'&&draft.value.trim()){
+   save();
+   const x=parseFloat(draft.style.left)*3.4+4,y=parseFloat(draft.style.top)*1.32+18;
+   const node=shape('text',{x,y,fill:'#db2033',stroke:'white','stroke-width':3,'paint-order':'stroke','font-size':14,'font-weight':650});
+   node.textContent=draft.value.trim();
+   if(node.getComputedTextLength()>330-x){
+    node.setAttribute('textLength',330-x);
+    node.setAttribute('lengthAdjust','spacingAndGlyphs');
+   }
+   draft.value='';
+  }
+  paper.focus();
+ };
  el.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
   const shared=b.dataset.view==='shared';
-  drawing=null;
   el.querySelectorAll('[data-view]').forEach(v=>v.setAttribute('aria-pressed',String(v===b)));
+  widths.hidden=true;
   controls.hidden=shared;
+  draft.hidden=shared||!draft.value.trim();
   el.querySelector('.markShared').hidden=!shared;
   paper.classList.toggle('viewOnly',shared);
   paper.tabIndex=shared?-1:0;
  });
  controls.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>select(b.dataset.mode));
- controls.querySelector('[data-clear]').onclick=clear;
+ widths.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  width=Number(b.dataset.width);
+  widths.querySelectorAll('button').forEach(v=>v.setAttribute('aria-pressed',String(v===b)));
+  widths.hidden=true;
+  paper.focus();
+ });
+ controls.querySelector('[data-clear]').onclick=()=>{
+  widths.hidden=true;
+  if(lines.childElementCount){save();lines.replaceChildren()}
+ };
+ controls.querySelector('[data-undo]').onclick=()=>{widths.hidden=true;restore(history,redo)};
  paper.onpointerdown=e=>{
-  if(controls.hidden||e.button!==0||!e.isPrimary)return;
+  if(controls.hidden||e.button!==0||!e.isPrimary||!mode)return;
+  widths.hidden=true;
+  const [x,y]=start=coords(e);
+  if(mode==='text'){e.preventDefault();edit(x,y);return}
+  paper.focus({preventScroll:true});
   paper.setPointerCapture(e.pointerId);
-  const [x,y]=coords(e);
-  if(mode==='spot')light(x,y);
-  else drawing=line(`M${x} ${y}l0 .1`);
+  if(mode==='spot'){light(x,y);return}
+  save();
+  drawing=shape('path',{d:`M${x} ${y}l0 .1`,...(mode==='highlighter'?{stroke:'#ffda00','stroke-width':width,opacity:0.47}:{})});
  };
  paper.onpointermove=e=>{
   if(controls.hidden||!e.isPrimary)return;
   const [x,y]=coords(e);
   if(mode==='spot')light(x,y);
   else if(drawing&&paper.hasPointerCapture(e.pointerId)){
-   drawing.setAttribute('d',drawing.getAttribute('d')+`L${x} ${y}`);
+   drawing.setAttribute('d',mode==='rect'?`M${start[0]} ${start[1]}H${x}V${y}H${start[0]}Z`:drawing.getAttribute('d')+`L${x} ${y}`);
   }
+ };
+ paper.onwheel=e=>{
+  if(controls.hidden||mode!=='spot'||e.ctrlKey)return;
+  e.preventDefault();
+  radius=Math.max(15,Math.min(110,radius-Math.sign(e.deltaY)*4));
+  light(...center);
  };
  paper.onlostpointercapture=()=>{drawing=null};
  el.onkeydown=e=>{
   if(controls.hidden||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
-  if(e.code==='KeyD')select('pen');
-  else if(e.code==='KeyF')select('spot');
-  else if(e.code==='KeyX'&&e.shiftKey)clear();
-  else if(e.target===paper&&e.key==='Enter'){clear();circle()}
-  else return;
+  if(e.key==='Escape'){
+   if(!widths.hidden)widths.hidden=true;
+   else if(drawing){drawing=null;restore(history,[])}
+   else if(mode)select('');
+   else return;
+   e.stopPropagation();
+  }else if(drawing)return;
+  else if(e.code==='KeyZ'&&e.shiftKey)restore(redo,history);
+  else if(e.target===paper&&e.key==='Enter'){save();example()}
+  else{
+   const btn=[...controls.querySelectorAll('[data-key]')].find(b=>e.code==='Key'+b.dataset.key);
+   if(!btn)return;
+   btn.click();
+  }
   e.preventDefault();
  };
- circle();
+ save();
+ example();
 }
-
 function initDemos(root,initialDays){
  root.querySelectorAll('.markdemo:not([data-init])').forEach(initMark);
  root.querySelectorAll('.tododemo:not([data-init])').forEach(el=>{

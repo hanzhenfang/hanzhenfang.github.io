@@ -147,15 +147,19 @@ dialog:has(.receipt){width:min(544px,96vw)}
 .markHead button{color:#576782}
 .markHead button[aria-pressed=true]{color:#1365d6;background:#fff;box-shadow:0 1px 3px #16254024}
 .markPaper{width:100%;display:block;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='4' fill='%23fa3a43' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 6 6,crosshair}
-.markPaper.viewOnly{cursor:default;touch-action:auto}
+.markChart,.markActions{position:relative}
+.markDraft{position:absolute;width:50%;height:28px;padding:2px 6px;background:#fff9dd;border:1px dashed #c59030;color:#795120;border-radius:6px;font:600 13px var(--ui)}
+.markPaper[data-mode=highlighter]{cursor:crosshair}
+.markPaper[data-mode=text]{cursor:text}
+.markPaper[data-mode=""],.markPaper.viewOnly{cursor:default;touch-action:auto}
 .markdemo :focus-visible{outline-offset:-2px}
-.markActions,.markShared{height:42px;gap:4px;justify-content:center}
-.markActions{padding:5px 8px;background:#23252a;color:white}
-.markActions kbd{font:500 10px var(--ui);opacity:.8;margin-left:6px;border-radius:4px;padding:2px 4px;background:#ffffff20}
-.markActions [data-clear]{margin-left:auto}
-.markActions [data-mode]:before{display:inline-block;content:'';vertical-align:1px;width:7px;height:7px;margin-right:6px;border:1px solid #fff9;border-radius:100%}
-.markActions [data-mode=pen]:before{background:#ff444c}
-.markActions [data-mode=spot]:before{box-shadow:0 0 0 2px #cbd6ff42}
+.markActions,.markShared{height:44px;gap:3px;justify-content:center}
+.markActions{padding:3px 6px;background:#23252a;color:white}
+.markActions button[data-key]{flex:1;display:grid;place-items:center;gap:2px;padding:4px 0}
+.markActions kbd{font:500 10px/1 var(--ui);opacity:.85}
+.markActions [data-mode=pen] svg,.markActions [data-mode=rect] svg{color:#ff737a}
+.markActions [data-mode=highlighter] svg{color:#ffdf46}
+.markWidths{position:absolute;bottom:calc(100% + 4px);right:6px;padding:3px;border-radius:10px;background:#23252a;box-shadow:0 3px 8px #0002}
 .markActions button:hover,.markActions button[aria-pressed=true]{background:#4b505b}
 .markShared{font-size:12px;color:#516481;border-top:1px solid #edf1f7}
-@media(max-width:390px){.markdemo button{padding-inline:6px}.markHead{padding-inline:9px}.markActions kbd{display:none}}
+@media(max-width:390px){.markdemo button{padding-inline:6px}.markHead{padding-inline:9px}}

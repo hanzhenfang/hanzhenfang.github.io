@@ -76,15 +76,15 @@ const showcase = (() => {
       privacy:tr('Grant Screen Recording permission in macOS before your first capture. Just Shot processes screenshots, annotations and recordings on your Mac. Recordings include the pointer and have no audio.','首次截图或录制前，请在 macOS 中授予录屏权限。截图、标注和录制都在本机处理。录制会保留鼠标指针，不录声音。')
     },
     mark: {
-      version: '0.1.0', size: '0.68',
-      subtitle: tr('Draw on your screen and share a presentation window with your annotations.','直接在屏幕上圈画，用独立的演示窗口分享标注。'),
+      version: '1.0.0', size: '0.77',
+      subtitle: tr('Draw on your screen. Share a window with live annotations.','直接在屏幕上标注，开会时把重点同步给参会者。'),
       tip: tr('Which window should I share in a meeting?','开会时，应该共享哪个窗口？'),
-      intro: tr('“See that peak just before 10:40?” Hold ⌃⌥D and circle it while you talk. Release the keys to click through to the next chart. The ink fades after about three seconds.','“看到 10:40 前的那个尖峰了吗？”按住 ⌃⌥D，边讲边把它圈出来。松手就能点开下一张图，临时笔迹约 3 秒后淡出。'),
+      intro: tr('“See that spike?” Hold ⌃⌥D and drag to circle it. Release to go back to your app. The ink fades in about three seconds. For notes that stay on screen, tap ⌃⌥D instead.','“看到这个尖峰了吗？”按住 ⌃⌥D，拖动鼠标圈出来。松手就能继续操作原窗口，临时笔迹约 3 秒后淡出。想保留标注，轻按一下 ⌃⌥D 即可。'),
       previews: [
-        ['mark-presenter',tr('Presenter view','讲解者视角'),tr('Tap ⌃⌥D to bring up the toolbar. Circle the spike with D, point to it with 2, then press 4 to add the value.','轻按 ⌃⌥D 打开工具栏。用 D 圈出尖峰，按 2 画箭头，再按 4 标出 372 ms。')],
-        ['mark-audience',tr('Presentation window','演示窗口'),tr('This local preview shows the selected window, ink, committed text and laser. The presenter’s toolbar stays outside the output. Check the actual feed with a participant before your talk.','这是本机演示窗口的示例。所选窗口、笔迹、已提交的文字和激光点进入画面，工具栏留在本机。开会前请让另一端确认实际效果。')],
-        ['mark-spot',tr('Spotlight the spike','聚光看峰值'),tr('Press F while drawing. Move the pointer to guide attention and scroll to resize the spotlight.','标注时按 F 开启聚光，移动鼠标指向关键数据，滚动调整光圈大小。')],
-        ['mark-keys',tr('Left-hand shortcuts','左手快捷键'),tr('Change the three global shortcuts in Settings. The drawing keys stay close to your left hand so your right hand can stay on the mouse.','在设置里修改三组全局快捷键。绘图快捷键集中在键盘左侧，右手可以一直握住鼠标。')]
+        ['mark-presenter',tr('Presenter view','讲解者视角'),tr('Press S to frame the spike, T to label the peak and D to highlight the metric. The reminder to check the release log is still a draft.','按 S 框出尖峰，按 T 输入「峰值 372 ms」并回车，按 D 划亮「请求耗时」。「核对发布记录」仍是草稿。')],
+        ['mark-audience',tr('Audience preview','参会者视角'),tr('The presentation window shows the chart, annotations and submitted label. The toolbar and draft stay with you. Verify the feed with a participant.','演示窗口保留图表、红框、荧光笔和已提交的峰值。工具栏和草稿留在本机。实际会议中请让参会者确认画面。')],
+        ['mark-spot',tr('Spotlight the spike','聚光看峰值'),tr('Press F while annotating. Move the pointer to guide attention and scroll to resize the spotlight.','标注时按 F 开启聚光，移动鼠标指向关键数据，滚动调整光圈大小。')],
+        ['mark-keys',tr('Left-hand shortcuts','左手快捷键'),tr('Switch tools with your left hand while your right hand stays on the mouse. Customize shortcuts in Settings, with up to two bindings per action.','左手切换工具，右手握住鼠标。在设置里自定义快捷键，每个操作最多可设两组。')]
       ],
       groups: [
         [tr('Drawing','标注'),'mark-presenter','mark-spot'],
@@ -92,12 +92,12 @@ const showcase = (() => {
         [tr('Keys','按键'),'mark-keys']
       ],
       highlights: [
-        ['pen',tr('Leave a note','把批注留下来'),tr('Tap ⌃⌥D to draw arrows, boxes and text. Press Return to show a text label in the presentation window. Esc cancels an edit.','轻按 ⌃⌥D，画箭头、矩形或输入文字。文字按回车后才进入演示画面，编辑时按 Esc 取消。')],
-        ['glow',tr('Guide attention','让大家看同一个位置'),tr('Hold ⌃⌥D for a laser pointer. When drawing, press F to dim the rest of the screen and scroll to adjust the spotlight.','按住 ⌃⌥D 显示激光点。标注时按 F 压暗周围区域，滚动鼠标可以调整光圈大小。')],
-        ['layers',tr('Share one window','只共享演示窗口'),tr('Choose 创建演示窗口 from the menu bar and pick the window you want to show. In the meeting app, share “Just Mark · 演示画面”. Try a stroke and check it with a participant.','从菜单栏选择「创建演示窗口」，选好要讲解的原窗口。在会议软件中共享「Just Mark · 演示画面」，开始后画一笔，请对方确认。')],
-        ['key',tr('Pause before switching','切换前先暂停'),tr('Press ⌃⌥F to pause the presentation output. Confirm when you are ready to resume. If you share your whole desktop, pause in the meeting app instead.','按 ⌃⌥F 暂停演示输出，准备好后手动确认恢复。共享整块屏幕时，请在会议软件里暂停共享。')]
+        ['pen',tr('Mark up the screen','在原窗口上标注'),tr('Press A for pencil, S for rectangle or D for highlighter. Press D again to choose a width. F turns on the spotlight. Scroll to adjust its size.','按 A 用铅笔，按 S 画矩形，按 D 用荧光笔，再按一次 D 选择笔宽。按 F 开启聚光，滚动调整大小。')],
+        ['glow',tr('Keep a draft private','文字确认后再分享'),tr('Press T and click to type. Return sends the label to the presentation window. Esc keeps a draft you can click to edit later.','按 T 后点击输入文字，回车确认后才进入演示画面。编辑时按 Esc 留下草稿，稍后点击即可继续写。')],
+        ['layers',tr('Share the presentation window','共享演示画面'),tr('In the menu bar, choose 会议共享… and select your source window. In the meeting app, share “Just Mark · 演示画面”. Continue working in the original window.','从菜单栏选择「会议共享…」，选好要讲解的原窗口。在会议软件里共享「Just Mark · 演示画面」，回到原窗口继续操作。')],
+        ['key',tr('Clear or pause','清屏与暂停'),tr('X clears annotations without changing tools. Z undoes it. Esc returns to the mouse and keeps the toolbar. Press ⌃⌥F to pause the presentation window and confirm before resuming.','按 X 清屏并保留当前工具，按 Z 撤销。按 Esc 回到鼠标，工具栏仍在。按 ⌃⌥F 暂停演示输出，准备好后确认恢复。')]
       ],
-      privacy:tr('The app interface is in Chinese. Try the practice board without permissions. Creating a presentation window needs Screen Recording access. Just Mark processes the selected window on your Mac without audio. Messages inside that window may be visible. Sharing your whole screen may also reveal other windows and notifications.','应用为中文界面。试画和直接标注无需录屏权限。创建演示窗口时需要录屏权限，Just Mark 在本机合成画面，不采集音频。所选窗口里的消息仍可能被看到。共享整块屏幕时，其他窗口和通知也可能被看到。')
+      privacy:tr('The app interface is in Chinese. Drawing needs no Screen Recording permission. Sharing a window requires it. Just Mark processes the selected window on your Mac without audio. Anything inside it may be visible. Sharing your whole screen may also expose drafts, notifications and other windows.','应用为中文界面。直接标注无需录屏权限，共享窗口时需要授权。Just Mark 在本机合成画面，不采集音频。所选窗口内的消息仍可能被看到。共享整块屏幕时，草稿、通知和其他窗口也可能被看到。')
     }
   };
   const symbols={
@@ -227,7 +227,7 @@ const showcase = (() => {
     if(type==='film')return filmArtwork(alt,large);
     const img=(name,label='')=>{
       const source=large||!previewObserver?'src':'data-src';
-      const path=large?name+'.png':'thumbs/'+name+'.webp';
+      const path=(large?name+'.png':'thumbs/'+name+'.webp')+(name.startsWith('mark-')?'?v=mark100':'');
       return `<img ${source}="${root+path}" alt="${label}" draggable="false" decoding="async">`;
     };
     if(type==='top'||type==='rail'){
